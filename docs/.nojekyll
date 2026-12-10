@@ -1,0 +1,2 @@
+# Desativa o processamento Jekyll no GitHub Pages: sem isto, diretorios
+# com ponto (ex.: .well-known/) sao ignorados no deploy por branch (A50).
