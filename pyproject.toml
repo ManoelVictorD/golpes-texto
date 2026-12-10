@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "golpes-texto"
+version = "1.0.0"
+description = "Dataset anonimizado de mensagens de golpe brasileiras + análise reproduzível dos padrões linguísticos (frequência de termos, padrões por tipo de golpe, evolução temporal)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "nbconvert==7.17.1",
+    "ipykernel==7.1.0",
+    "pip-audit==2.10.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

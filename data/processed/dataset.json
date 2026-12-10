@@ -1,0 +1,1797 @@
+{
+  "versao": 1,
+  "total": 120,
+  "mensagens": [
+    {
+      "id": "GT-001",
+      "tipo_golpe": "correios-entrega",
+      "canal": "sms",
+      "data": "2026-12-03",
+      "texto": "CORREIOS: [NOME], sua encomenda está retida na unidade de triagem. Regularize a taxa de R$ 67,90 em até 2 horas ou o pacote volta ao remetente. Acesse o link para pagar.",
+      "sinais": [
+        "urgencia",
+        "medo-bloqueio",
+        "pede-pagamento",
+        "link-suspeito"
+      ],
+      "dominio": "rastreio-correios-pagamento.site",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-002",
+      "tipo_golpe": "correios-entrega",
+      "canal": "whatsapp",
+      "data": "2026-12-05",
+      "texto": "Olá [NOME], aqui é dos Correios. Sua entrega não pôde ser concluída por endereço incompleto. Confirme seus dados e pague a taxa de reenvio de R$ 34,90 no link abaixo.",
+      "sinais": [
+        "urgencia",
+        "pede-dados",
+        "pede-pagamento",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "correios-reenvio-seguro.top",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-003",
+      "tipo_golpe": "correios-entrega",
+      "canal": "sms",
+      "data": "2026-12-07",
+      "texto": "[NOME], encomenda BR[NUMERO] aguardando retirada. Taxa de armazenamento de R$ 89,90 vence HOJE. Regularize agora para não perder o pacote.",
+      "sinais": [
+        "urgencia",
+        "medo-bloqueio",
+        "pede-pagamento",
+        "link-suspeito"
+      ],
+      "dominio": "meu-correios-rastreio.xyz",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-004",
+      "tipo_golpe": "correios-entrega",
+      "canal": "email",
+      "data": "2026-12-08",
+      "texto": "Prezado [NOME], identificamos uma pendência no seu CPF vinculada a uma encomenda internacional. Para liberar a entrega, quite a taxa alfandegária de R$ 127,40 no link. Correios — Atendimento.",
+      "sinais": [
+        "pede-dados",
+        "pede-pagamento",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "correios-alfandega-pagamento.com",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-005",
+      "tipo_golpe": "correios-entrega",
+      "canal": "sms",
+      "data": "2026-12-09",
+      "texto": "CORREIOS AVISA: pacote devolvido por falta de pagamento da taxa de R$ 67,90. Última chance de resgate hoje. Clique e pague via Pix.",
+      "sinais": [
+        "urgencia",
+        "medo-bloqueio",
+        "pede-pagamento",
+        "link-suspeito"
+      ],
+      "dominio": "correios-resgate-pacote.site",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-006",
+      "tipo_golpe": "correios-entrega",
+      "canal": "whatsapp",
+      "data": "2026-12-10",
+      "texto": "Boa tarde [NOME], sou entregador dos Correios. Estou na sua rua com sua encomenda, mas preciso que confirme o código de 6 dígitos que chegou por SMS para liberar a entrega.",
+      "sinais": [
+        "pede-senha-codigo",
+        "remetente-incompativel",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-007",
+      "tipo_golpe": "correios-entrega",
+      "canal": "sms",
+      "data": "2026-12-02",
+      "texto": "Sua encomenda foi extraviada e será indenizada em R$ 450,00. Para receber, confirme seus dados bancários no link. Prazo: hoje, até as 18h.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "correios-indenizacao-pix.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-008",
+      "tipo_golpe": "correios-entrega",
+      "canal": "email",
+      "data": "2026-12-06",
+      "texto": "[NOME], o rastreio da sua compra indica entrega agendada para hoje, mas há uma taxa pendente de R$ 52,30. Sem o pagamento, a entrega será cancelada automaticamente.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "rastrear-encomenda-br.site",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-009",
+      "tipo_golpe": "correios-entrega",
+      "canal": "sms",
+      "data": "2026-12-04",
+      "texto": "ATENÇÃO [NOME]: endereço de entrega desatualizado. Atualize agora no link e pague R$ 19,90 de taxa de atualização cadastral dos Correios.",
+      "sinais": [
+        "urgencia",
+        "pede-dados",
+        "pede-pagamento",
+        "link-suspeito"
+      ],
+      "dominio": "correios-atualiza-cadastro.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-010",
+      "tipo_golpe": "correios-entrega",
+      "canal": "whatsapp",
+      "data": "2026-12-08",
+      "texto": "Oi [NOME], aqui é a central de entregas. Seu pacote chegou, mas o porte não foi pago pelo remetente. Pague R$ 41,70 no Pix e receba ainda hoje.",
+      "sinais": [
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-011",
+      "tipo_golpe": "correios-entrega",
+      "canal": "sms",
+      "data": "2026-12-09",
+      "texto": "CORREIOS: tentativa de entrega falhou. Reagende no link e pague a taxa de R$ 28,90. Sem reagendamento em 24h o pacote retorna ao remetente.",
+      "sinais": [
+        "urgencia",
+        "medo-bloqueio",
+        "pede-pagamento",
+        "link-suspeito"
+      ],
+      "dominio": "correios-reagendar-entrega.site",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-012",
+      "tipo_golpe": "correios-entrega",
+      "canal": "email",
+      "data": "2026-12-01",
+      "texto": "Comunicado Correios: sua encomenda internacional foi tributada em R$ 198,00. O pagamento deve ser feito em até 48 horas pelo link abaixo, sob pena de devolução à origem.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "correios-tributo-importacao.top",
+      "fonte": "eset-correios-2026-12"
+    },
+    {
+      "id": "GT-013",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "sms",
+      "data": "2026-12-01",
+      "texto": "[NOME], seu 13º salário foi liberado! Antecipe agora e receba hoje mesmo na sua conta. Consulte o valor e confirme seus dados no link.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "antecipa-decimo-agora.site",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-014",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "whatsapp",
+      "data": "2026-12-02",
+      "texto": "Olá [NOME], o governo liberou a antecipação do 13º para todos os trabalhadores. Para sacar, informe CPF e data de nascimento aqui mesmo no chat.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-015",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "sms",
+      "data": "2026-12-04",
+      "texto": "FGTS + 13º: [NOME], você tem R$ 2.340,00 a receber. O saque expira HOJE. Acesse o link e confirme a conta para o depósito.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "saque-decimo-fgts.top",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-016",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "email",
+      "data": "2026-12-05",
+      "texto": "Prezado [NOME], a empresa onde você trabalha liberou o 13º antecipado com bônus de R$ 500,00. Para receber, pague a taxa de liberação de R$ 49,90 no link.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "decimo-bonus-liberacao.xyz",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-017",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "whatsapp",
+      "data": "2026-12-06",
+      "texto": "[NOME], seu 13º caiu com valor errado. Para corrigir e receber a diferença de R$ 890,00, envie sua senha do aplicativo do banco e o código que chegou por SMS.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-018",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "sms",
+      "data": "2026-12-08",
+      "texto": "ATENÇÃO: o 13º de [NOME] será bloqueado por pendência cadastral. Regularize agora no link para não perder o pagamento de dezembro.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "regulariza-decimo-br.site",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-019",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "whatsapp",
+      "data": "2026-12-09",
+      "texto": "Boa tarde! Sou do RH da sua empresa e preciso confirmar seus dados bancários para depositar o 13º. Me passa agência, conta e CPF? É urgente, o pagamento sai hoje.",
+      "sinais": [
+        "pede-dados",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-020",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "sms",
+      "data": "2026-12-10",
+      "texto": "[NOME], você foi contemplado com a antecipação do 13º no valor de R$ 1.850,00. Confirme o recebimento no link e pague a taxa de R$ 29,90 para liberar.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "antecipacao-13-salario.top",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-021",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "email",
+      "data": "2026-12-03",
+      "texto": "Informe: o 13º salário de 2026 terá parcela extra de R$ 600,00 para quem confirmar o cadastro até amanhã. Confirme seus dados no link oficial abaixo.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "decimo-parcela-extra.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-022",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "sms",
+      "data": "2026-12-07",
+      "texto": "[NOME], seu abono de fim de ano já está disponível: R$ 1.200,00. Saque imediato pelo link. Não deixe para depois, as vagas de saque são limitadas.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "abono-fim-ano-saque.xyz",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-023",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "whatsapp",
+      "data": "2026-12-09",
+      "texto": "Oi [NOME], tudo bem? Aqui é da contabilidade. O 13º foi depositado na conta errada e precisamos estornar. Me confirma o código que chegou no seu celular?",
+      "sinais": [
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-024",
+      "tipo_golpe": "decimo-terceiro",
+      "canal": "sms",
+      "data": "2026-12-10",
+      "texto": "URGENTE [NOME]: o pagamento do seu 13º foi suspenso por suspeita de fraude. Ligue agora para [TELEFONE] e informe sua senha para desbloquear.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-025",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "sms",
+      "data": "2026-01-15",
+      "texto": "[BANCO]: compra de R$ 3.890,00 em [LOJA] não reconhecida? Se não foi você, ligue agora para [TELEFONE] e informe sua senha para cancelar.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-026",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "whatsapp",
+      "data": "2026-02-11",
+      "texto": "Olá [NOME], aqui é da central de segurança do [BANCO]. Detectamos uma tentativa de invasão na sua conta. Para bloquear, me informe o código de 6 dígitos que chegou por SMS.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-027",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "sms",
+      "data": "2026-03-20",
+      "texto": "[BANCO] ALERTA: seu CPF será bloqueado em 24h por movimentação suspeita. Regularize ligando para [TELEFONE] e informando seus dados. Não ignore.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-028",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "whatsapp",
+      "data": "2026-05-08",
+      "texto": "[NOME], identificamos um Pix de R$ 4.200,00 saindo da sua conta agora. Se não reconhece, digite sua senha aqui para cancelar a transação imediatamente.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-029",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "sms",
+      "data": "2026-06-17",
+      "texto": "[BANCO]: sua conta será encerrada por falta de atualização cadastral. Atualize seus dados no link em até 2 horas para manter a conta ativa.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "banco-atualiza-cadastro.site",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-030",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "whatsapp",
+      "data": "2026-08-22",
+      "texto": "Prezado [NOME], sou gerente do [BANCO]. Seu cartão foi clonado e precisamos trocar sua senha. Me informe a senha atual e a nova senha por aqui.",
+      "sinais": [
+        "pede-senha-codigo",
+        "remetente-incompativel",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-031",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "sms",
+      "data": "2026-09-30",
+      "texto": "[BANCO] informa: empréstimo pré-aprovado de R$ 15.000,00 para [NOME]. Para liberar, confirme seus dados no link. Oferta válida só hoje.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "emprestimo-aprovado-agora.top",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-032",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "email",
+      "data": "2026-10-14",
+      "texto": "Prezado cliente [BANCO], sua chave Pix foi desvinculada por segurança. Recadastre sua chave e confirme sua senha no link abaixo para reativar o Pix.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "pix-reativar-chave.site",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-033",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "whatsapp",
+      "data": "2026-11-19",
+      "texto": "[NOME], aqui é da central antifraude do [BANCO]. Um boleto de R$ 1.890,00 foi pago com sua conta. Para estornar, informe o código do aplicativo agora.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-034",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "sms",
+      "data": "2026-12-06",
+      "texto": "[BANCO]: Pix de R$ 2.750,00 agendado para [NOME] não reconhecido? Cancele agora no link ou ligue [TELEFONE]. Prazo de cancelamento: 30 minutos.",
+      "sinais": [
+        "medo-bloqueio",
+        "urgencia",
+        "link-suspeito",
+        "pede-dados"
+      ],
+      "dominio": "cancela-pix-seguro.xyz",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-035",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "whatsapp",
+      "data": "2026-12-09",
+      "texto": "Olá [NOME], detectamos acesso ao seu aplicativo de um aparelho novo em outra cidade. Confirme que foi você informando sua senha e o código SMS.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-036",
+      "tipo_golpe": "falsa-central-bancaria",
+      "canal": "sms",
+      "data": "2026-07-25",
+      "texto": "[BANCO] SEGURANÇA: seu cartão será bloqueado por tentativa de compra internacional de R$ 7.400,00. Para desbloquear, acesse o link e informe seus dados.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "banco-desbloqueio-cartao.top",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-037",
+      "tipo_golpe": "falso-promotor",
+      "canal": "sms",
+      "data": "2026-03-10",
+      "texto": "[NOME], você tem um processo em seu nome no valor de R$ 8.900,00. Para evitar a penhora dos seus bens, entre em contato com o promotor no [TELEFONE] ainda hoje.",
+      "sinais": [
+        "medo-bloqueio",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-038",
+      "tipo_golpe": "falso-promotor",
+      "canal": "whatsapp",
+      "data": "2026-04-18",
+      "texto": "Bom dia [NOME], aqui é o promotor [NOME FICTICIO] do Ministério Público. Há uma denúncia contra o senhor e precisamos resolver por acordo. Me chame no privado, é urgente.",
+      "sinais": [
+        "medo-bloqueio",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-039",
+      "tipo_golpe": "falso-promotor",
+      "canal": "email",
+      "data": "2026-05-27",
+      "texto": "Prezado [NOME], o Ministério Público abriu investigação sobre sua empresa. Para encerrar o caso sem processo, pague a multa administrativa de R$ 3.500,00 no link até amanhã.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "acordo-ministerio-publico.site",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-040",
+      "tipo_golpe": "falso-promotor",
+      "canal": "whatsapp",
+      "data": "2026-06-30",
+      "texto": "[NOME], sou promotor de justiça e estou com seu processo na mesa. Se pagar R$ 2.000,00 hoje, consigo arquivar. Depois disso vai para o juiz. Decide agora.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-041",
+      "tipo_golpe": "falso-promotor",
+      "canal": "sms",
+      "data": "2026-08-05",
+      "texto": "INTIMAÇÃO: [NOME], compareça à audiência marcada para amanhã às 9h ou pague a fiança de R$ 1.200,00 no link para resolver sem comparecer. Ministério Público.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "intimacao-mp-pagamento.top",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-042",
+      "tipo_golpe": "falso-promotor",
+      "canal": "whatsapp",
+      "data": "2026-09-12",
+      "texto": "Olá [NOME], aqui é do gabinete do promotor. Seu nome está numa lista de investigados por lavagem de dinheiro. Para não ser preso, faça um depósito de garantia de R$ 5.000,00.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-043",
+      "tipo_golpe": "falso-promotor",
+      "canal": "email",
+      "data": "2026-10-20",
+      "texto": "[NOME], o promotor responsável pelo seu caso autorizou um acordo: R$ 1.800,00 em Pix encerra o processo. Envie o comprovante e seus documentos no link abaixo.",
+      "sinais": [
+        "pede-pagamento",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "acordo-judicial-pix.xyz",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-044",
+      "tipo_golpe": "falso-promotor",
+      "canal": "sms",
+      "data": "2026-11-25",
+      "texto": "[NOME], ordem judicial: seus bens serão bloqueados em 48h se não houver acordo. Fale com o promotor no [TELEFONE] e quite R$ 4.300,00 para suspender o bloqueio.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-045",
+      "tipo_golpe": "falso-promotor",
+      "canal": "whatsapp",
+      "data": "2026-12-02",
+      "texto": "Bom dia, aqui é o promotor [NOME FICTICIO]. Recebi sua denúncia e quero ajudar, mas preciso que confirme seu CPF e endereço completo para abrir o processo a seu favor.",
+      "sinais": [
+        "pede-dados",
+        "remetente-incompativel",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-046",
+      "tipo_golpe": "falso-promotor",
+      "canal": "sms",
+      "data": "2026-12-07",
+      "texto": "[NOME], o Ministério Público liberou R$ 12.000,00 de indenização para você. Para receber, pague a taxa processual de R$ 89,90 no link. Prazo: hoje.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "indenizacao-mp-liberada.site",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-047",
+      "tipo_golpe": "falso-promotor",
+      "canal": "whatsapp",
+      "data": "2026-07-14",
+      "texto": "[NOME], sou o promotor do caso e vou ser direto: ou você faz o acordo de R$ 950,00 hoje, ou o processo segue e a multa pode passar de R$ 20 mil. Me responde agora.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-048",
+      "tipo_golpe": "falso-promotor",
+      "canal": "email",
+      "data": "2026-02-08",
+      "texto": "Notificação judicial: [NOME], há um mandado de busca contra você. O promotor pode suspender o mandado mediante pagamento de fiança de R$ 2.400,00. Detalhes no link.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "mandado-suspensao-pagamento.top",
+      "fonte": "imprensa-2026-12"
+    },
+    {
+      "id": "GT-049",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "sms",
+      "data": "2026-01-20",
+      "texto": "PARABÉNS [NOME]! Você ganhou R$ 50.000,00 no sorteio de fim de ano. Para resgatar o prêmio, acesse o link e confirme seus dados. Prazo de 24h.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "premio-sorteio-resgate.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-050",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "whatsapp",
+      "data": "2026-02-14",
+      "texto": "Oi [NOME]! Você foi sorteado na promoção e ganhou um iPhone novo. Para receber, pague só o frete de R$ 59,90 no link. Parabéns!",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "iphone-sorteado-frete.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-051",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "sms",
+      "data": "2026-03-08",
+      "texto": "[NOME], seu número foi sorteado e você ganhou uma TV 65 polegadas! Retire o prêmio pagando a taxa de entrega de R$ 89,90 no link abaixo.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "sorteio-tv-entrega.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-052",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "email",
+      "data": "2026-04-22",
+      "texto": "Parabéns [NOME]! Você ganhou um carro zero na promoção de aniversário. Para confirmar a entrega, envie seus documentos e pague a taxa de transferência de R$ 350,00.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "pede-pagamento",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "promocao-carro-zero.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-053",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "whatsapp",
+      "data": "2026-05-30",
+      "texto": "[NOME], você ganhou R$ 10.000,00 em vale-compras! Para resgatar, informe CPF, endereço e conta bancária aqui mesmo. O resgate expira hoje.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-054",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "sms",
+      "data": "2026-06-11",
+      "texto": "SORTEIO: [NOME], seu bilhete premiado vale R$ 25.000,00. Confirme o prêmio no link e pague a taxa administrativa de R$ 99,00 para liberar o saque.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "bilhete-premiado-saque.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-055",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "whatsapp",
+      "data": "2026-07-19",
+      "texto": "Olá [NOME]! A [LOJA] sorteou você: ganhou R$ 5.000,00 em produtos. Clique no link e cadastre seus dados para receber. Só hoje!",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "sorteio-loja-premio.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-056",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "sms",
+      "data": "2026-08-27",
+      "texto": "[NOME], você ganhou uma viagem para o Nordeste com tudo pago! Para confirmar a reserva, pague a taxa de emissão de R$ 149,90 no link.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "viagem-premiada-reserva.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-057",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "email",
+      "data": "2026-09-15",
+      "texto": "Prezado [NOME], sua conta foi sorteada e você ganhou R$ 100.000,00 na loteria premiada. Envie seus dados bancários para o depósito do prêmio.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "loteria-premiada-ganhou.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-058",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "whatsapp",
+      "data": "2026-10-31",
+      "texto": "PARABÉNS [NOME]! Você ganhou o sorteio de Halloween: R$ 3.000,00 em Pix. Para receber, informe a chave Pix e o código que chegou por SMS.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-059",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "sms",
+      "data": "2026-11-28",
+      "texto": "Black Friday: [NOME], você ganhou R$ 2.000,00 em compras! Resgate agora no link pagando apenas R$ 39,90 de taxa de ativação.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "black-friday-premio.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-060",
+      "tipo_golpe": "premio-sorteio",
+      "canal": "sms",
+      "data": "2026-12-09",
+      "texto": "[NOME], você ganhou o prêmio de Natal: R$ 20.000,00! O resgate é só hoje. Acesse o link, confirme o CPF e pague R$ 49,90 de taxa de liberação.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "premio-natal-resgate.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-061",
+      "tipo_golpe": "emprego-falso",
+      "canal": "whatsapp",
+      "data": "2026-01-12",
+      "texto": "[NOME], sua candidatura foi aprovada! Vaga de auxiliar administrativo, salário R$ 3.800,00, home office. Para iniciar, pague R$ 89,90 do exame admissional no link.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "vaga-aprovada-admissional.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-062",
+      "tipo_golpe": "emprego-falso",
+      "canal": "email",
+      "data": "2026-02-20",
+      "texto": "Prezado [NOME], você foi selecionado para a vaga de analista na [EMPRESA]. Envie RG, CPF, comprovante de residência e dados bancários para o cadastro.",
+      "sinais": [
+        "pede-dados",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "rh-selecao-cadastro.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-063",
+      "tipo_golpe": "emprego-falso",
+      "canal": "whatsapp",
+      "data": "2026-03-15",
+      "texto": "Olá [NOME], sou do RH da [EMPRESA]. Você passou na entrevista! Para garantir a vaga, faça o curso de capacitação de R$ 199,00 no link. Início imediato.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "curso-capacitacao-vaga.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-064",
+      "tipo_golpe": "emprego-falso",
+      "canal": "sms",
+      "data": "2026-04-09",
+      "texto": "[NOME], vaga urgente: operador de telemarketing, R$ 2.900,00 + benefícios, sem experiência. Confirme interesse no link e envie seus documentos.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "vaga-urgente-contratacao.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-065",
+      "tipo_golpe": "emprego-falso",
+      "canal": "whatsapp",
+      "data": "2026-05-21",
+      "texto": "[NOME], você foi contratado! O salário é de R$ 4.500,00. Antes de assinar, pague R$ 120,00 da taxa de uniforme e crachá no Pix. O contrato sai hoje.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-066",
+      "tipo_golpe": "emprego-falso",
+      "canal": "email",
+      "data": "2026-06-18",
+      "texto": "[NOME], sua entrevista é amanhã às 10h. Para confirmar a participação, deposite R$ 49,90 de taxa de agendamento no link. Vagas limitadas.",
+      "sinais": [
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "entrevista-agendamento-taxa.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-067",
+      "tipo_golpe": "emprego-falso",
+      "canal": "whatsapp",
+      "data": "2026-07-26",
+      "texto": "Oi [NOME], aqui é da [EMPRESA]. Precisamos dos seus dados bancários para adiantar o primeiro salário. Me passa agência, conta e CPF?",
+      "sinais": [
+        "pede-dados",
+        "remetente-incompativel",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-068",
+      "tipo_golpe": "emprego-falso",
+      "canal": "sms",
+      "data": "2026-08-14",
+      "texto": "[NOME], trabalho remoto: ganhe R$ 500,00 por dia avaliando produtos no celular. Cadastre-se no link e pague R$ 29,90 de ativação da conta.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "trabalho-remoto-avalie.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-069",
+      "tipo_golpe": "emprego-falso",
+      "canal": "whatsapp",
+      "data": "2026-09-08",
+      "texto": "[NOME], a [EMPRESA] aprovou seu currículo para o cargo de supervisor, salário R$ 6.200,00. Envie seus documentos e a senha do e-mail para o cadastro interno.",
+      "sinais": [
+        "pede-dados",
+        "pede-senha-codigo",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-070",
+      "tipo_golpe": "emprego-falso",
+      "canal": "email",
+      "data": "2026-10-05",
+      "texto": "Prezado [NOME], processo seletivo finalizado: você está entre os aprovados. Para emitir sua carteira de trabalho digital e o crachá, pague R$ 79,90 no link.",
+      "sinais": [
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "emissao-cracha-trabalho.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-071",
+      "tipo_golpe": "emprego-falso",
+      "canal": "sms",
+      "data": "2026-11-17",
+      "texto": "[NOME], vaga de motorista com salário de R$ 5.000,00 e carro da empresa. Últimas vagas! Confirme no link e pague a taxa de vistoria de R$ 150,00.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "vaga-motorista-vistoria.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-072",
+      "tipo_golpe": "emprego-falso",
+      "canal": "whatsapp",
+      "data": "2026-12-03",
+      "texto": "[NOME], você foi selecionado para trabalhar no Natal: R$ 250,00 por dia, sem experiência. Para reservar a vaga, pague R$ 39,90 no Pix agora.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-073",
+      "tipo_golpe": "boleto-falso",
+      "canal": "email",
+      "data": "2026-01-25",
+      "texto": "Prezado [NOME], sua fatura de energia venceu e será cortada em 48h. Evite o corte pagando o boleto anexo no valor de R$ 487,30. O código de barras está no link.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "fatura-energia-pagamento.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-074",
+      "tipo_golpe": "boleto-falso",
+      "canal": "sms",
+      "data": "2026-02-28",
+      "texto": "[NOME], seu boleto do cartão venceu hoje. Pague R$ 1.240,00 no link para evitar juros e o bloqueio do cartão. [BANCO] agradece.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "boleto-cartao-pagamento.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-075",
+      "tipo_golpe": "boleto-falso",
+      "canal": "email",
+      "data": "2026-03-19",
+      "texto": "[NOME], identificamos um boleto em aberto de R$ 329,90 do seu plano de saúde. Regularize no link até amanhã para não perder a cobertura.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "plano-saude-boleto.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-076",
+      "tipo_golpe": "boleto-falso",
+      "canal": "whatsapp",
+      "data": "2026-04-15",
+      "texto": "Olá [NOME], aqui é da [EMPRESA DE ENERGIA]. Seu boleto de R$ 512,00 está atrasado e o corte está agendado. Pague agora no link e envie o comprovante.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-077",
+      "tipo_golpe": "boleto-falso",
+      "canal": "sms",
+      "data": "2026-05-12",
+      "texto": "[NOME], segunda via do boleto da sua internet: R$ 159,90. O vencimento é hoje. Pague no link para não ter o serviço suspenso.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "segunda-via-boleto.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-078",
+      "tipo_golpe": "boleto-falso",
+      "canal": "email",
+      "data": "2026-06-24",
+      "texto": "Prezado [NOME], o boleto do seu financiamento foi atualizado para R$ 890,00. O código anterior não vale mais. Pague o novo boleto no link até o dia 30.",
+      "sinais": [
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "financiamento-boleto-atualizado.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-079",
+      "tipo_golpe": "boleto-falso",
+      "canal": "sms",
+      "data": "2026-07-30",
+      "texto": "[NOME], sua conta de água está com débito de R$ 210,40 e o corte será amanhã. Regularize no link pagando agora para evitar a interrupção.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "conta-agua-regularize.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-080",
+      "tipo_golpe": "boleto-falso",
+      "canal": "whatsapp",
+      "data": "2026-08-19",
+      "texto": "[NOME], o boleto do seu consórcio venceu e há multa de R$ 180,00. Para não perder o grupo, pague o boleto atualizado no link. Prazo: hoje.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "consorcio-boleto-atualizado.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-081",
+      "tipo_golpe": "boleto-falso",
+      "canal": "email",
+      "data": "2026-09-23",
+      "texto": "[NOME], sua mensalidade da faculdade está atrasada: R$ 1.150,00. O boleto com desconto de 10% está no link. Pague até amanhã para manter a matrícula.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "mensalidade-faculdade-boleto.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-082",
+      "tipo_golpe": "boleto-falso",
+      "canal": "sms",
+      "data": "2026-10-28",
+      "texto": "[NOME], boleto do IPTU com desconto de 30% só hoje: R$ 640,00. Pague no link e garanta o desconto. Depois de hoje, volta o valor cheio.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "iptu-desconto-boleto.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-083",
+      "tipo_golpe": "boleto-falso",
+      "canal": "whatsapp",
+      "data": "2026-11-11",
+      "texto": "Oi [NOME], sou da financeira. Seu boleto de R$ 980,00 está com o código errado no sistema. Te mando o boleto certo aqui, paga esse e ignora o outro.",
+      "sinais": [
+        "pede-pagamento",
+        "remetente-incompativel",
+        "urgencia"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-084",
+      "tipo_golpe": "boleto-falso",
+      "canal": "email",
+      "data": "2026-12-04",
+      "texto": "[NOME], o boleto do seu 13º salário foi emitido por engano e precisa ser devolvido: pague R$ 1.320,00 no link para regularizar sua conta antes do Natal.",
+      "sinais": [
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "boleto-decimo-regularize.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-085",
+      "tipo_golpe": "suporte-falso",
+      "canal": "sms",
+      "data": "2026-01-08",
+      "texto": "[NOME], sua conta [SERVICO] será suspensa por atividade incomum. Confirme sua identidade no link para manter o acesso. Prazo: 2 horas.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "conta-suspensa-confirmar.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-086",
+      "tipo_golpe": "suporte-falso",
+      "canal": "email",
+      "data": "2026-02-16",
+      "texto": "Prezado [NOME], detectamos login suspeito na sua conta [SERVICO] de outro país. Se não foi você, redefina sua senha no link agora.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "login-suspeito-redefinir.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-087",
+      "tipo_golpe": "suporte-falso",
+      "canal": "whatsapp",
+      "data": "2026-03-22",
+      "texto": "Olá [NOME], aqui é o suporte do [SERVICO]. Sua conta será excluída por inatividade. Para manter, informe sua senha atual aqui no chat.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-088",
+      "tipo_golpe": "suporte-falso",
+      "canal": "sms",
+      "data": "2026-04-27",
+      "texto": "[SERVICO]: seu armazenamento está cheio. Amplie grátis confirmando seus dados no link. Oferta válida só hoje para [NOME].",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "armazenamento-ampliar-gratis.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-089",
+      "tipo_golpe": "suporte-falso",
+      "canal": "email",
+      "data": "2026-05-19",
+      "texto": "[NOME], sua assinatura do [SERVICO] venceu e o acesso será cortado amanhã. Renove agora no link com 50% de desconto. Não perca seus arquivos.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "assinatura-renovar-desconto.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-090",
+      "tipo_golpe": "suporte-falso",
+      "canal": "whatsapp",
+      "data": "2026-06-13",
+      "texto": "[NOME], detectamos um vírus no seu celular. Baixe o aplicativo de limpeza no link para remover. Não ignore, seus dados estão em risco.",
+      "sinais": [
+        "medo-bloqueio",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "limpeza-virus-aplicativo.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-091",
+      "tipo_golpe": "suporte-falso",
+      "canal": "sms",
+      "data": "2026-07-08",
+      "texto": "[SERVICO] ALERTA: alguém tentou entrar na sua conta 5 vezes hoje. Bloqueie o acesso estranho confirmando sua senha no link.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "alerta-conta-bloquear.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-092",
+      "tipo_golpe": "suporte-falso",
+      "canal": "email",
+      "data": "2026-08-21",
+      "texto": "Prezado [NOME], sua conta [SERVICO] será migrada para o novo sistema. Confirme seus dados de acesso no link para não perder a conta.",
+      "sinais": [
+        "pede-dados",
+        "pede-senha-codigo",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "migracao-conta-confirmar.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-093",
+      "tipo_golpe": "suporte-falso",
+      "canal": "whatsapp",
+      "data": "2026-09-17",
+      "texto": "Olá [NOME], aqui é o suporte técnico. Seu roteador está com falha e vamos trocar. Confirme o código de 6 dígitos que chegou por SMS para agendar.",
+      "sinais": [
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-094",
+      "tipo_golpe": "suporte-falso",
+      "canal": "sms",
+      "data": "2026-10-09",
+      "texto": "[NOME], sua conta de e-mail será desativada em 24h por falta de confirmação. Confirme agora no link para manter seu e-mail ativo.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "email-desativacao-confirmar.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-095",
+      "tipo_golpe": "suporte-falso",
+      "canal": "email",
+      "data": "2026-11-26",
+      "texto": "[NOME], o [SERVICO] identificou uma cobrança indevida de R$ 299,90 na sua conta. Para estornar, informe os dados do cartão no link.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "estorno-cobranca-indevida.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-096",
+      "tipo_golpe": "suporte-falso",
+      "canal": "whatsapp",
+      "data": "2026-12-05",
+      "texto": "[NOME], sua conta do [SERVICO] foi acessada de outro aparelho. Se não foi você, envie sua senha aqui para bloquear o acesso agora mesmo.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-senha-codigo",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-097",
+      "tipo_golpe": "investimento-falso",
+      "canal": "sms",
+      "data": "2026-02-02",
+      "texto": "[NOME], ganhe R$ 1.000,00 por dia com nosso robô de investimentos. Rendimento garantido de 10% ao mês. Comece com R$ 100,00 no link.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "robo-investimento-lucro.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-098",
+      "tipo_golpe": "investimento-falso",
+      "canal": "whatsapp",
+      "data": "2026-03-14",
+      "texto": "Olá [NOME], sou consultor de investimentos. Tenho uma oportunidade única: dobre seu dinheiro em 30 dias, sem risco. Invista R$ 500,00 e receba R$ 1.000,00.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-099",
+      "tipo_golpe": "investimento-falso",
+      "canal": "email",
+      "data": "2026-04-18",
+      "texto": "Prezado [NOME], a [CORRETORA] liberou uma oferta exclusiva: CDB com 25% ao mês, garantido. Invista agora no link. Vagas limitadas, só hoje.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "cdb-rendimento-garantido.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-100",
+      "tipo_golpe": "investimento-falso",
+      "canal": "sms",
+      "data": "2026-05-09",
+      "texto": "[NOME], seu investimento rendeu R$ 3.400,00! Para sacar o lucro, pague a taxa de R$ 170,00 no link. O saque expira em 2 horas.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "saque-lucro-investimento.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-101",
+      "tipo_golpe": "investimento-falso",
+      "canal": "whatsapp",
+      "data": "2026-06-25",
+      "texto": "[NOME], o grupo VIP de sinais está com 10 vagas. Lucro garantido de R$ 300,00 por dia. Entre pagando R$ 97,00 no Pix e comece hoje.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-102",
+      "tipo_golpe": "investimento-falso",
+      "canal": "email",
+      "data": "2026-07-31",
+      "texto": "[NOME], você foi pré-aprovado para o fundo de criptomoedas com retorno de 300% ao ano. Aporte mínimo R$ 200,00. Confirme no link.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "fundo-cripto-retorno.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-103",
+      "tipo_golpe": "investimento-falso",
+      "canal": "sms",
+      "data": "2026-08-16",
+      "texto": "[NOME], a bolsa vai subir 40% esta semana e só quem entrar agora lucra. Invista R$ 1.000,00 no link e garanta sua parte.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "bolsa-subida-garantida.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-104",
+      "tipo_golpe": "investimento-falso",
+      "canal": "whatsapp",
+      "data": "2026-09-20",
+      "texto": "Oi [NOME], vi que você tem interesse em renda extra. Tenho um método que rende R$ 5.000,00 por mês com R$ 200,00 de entrada. Quer que eu te explique?",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-105",
+      "tipo_golpe": "investimento-falso",
+      "canal": "email",
+      "data": "2026-10-12",
+      "texto": "Prezado [NOME], sua conta na [CORRETORA] foi contemplada com bônus de R$ 2.000,00. Para ativar, deposite R$ 200,00 no link até amanhã.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito",
+        "remetente-incompativel"
+      ],
+      "dominio": "bonus-corretora-ativar.xyz",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-106",
+      "tipo_golpe": "investimento-falso",
+      "canal": "sms",
+      "data": "2026-11-06",
+      "texto": "[NOME], última chance: o robô trader com 95% de acerto está com desconto. De R$ 997,00 por R$ 197,00. Compre no link e lucre a partir de amanhã.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "robo-trader-acerto.site",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-107",
+      "tipo_golpe": "investimento-falso",
+      "canal": "whatsapp",
+      "data": "2026-12-08",
+      "texto": "[NOME], feche o ano com lucro: invista R$ 1.000,00 e receba R$ 2.500,00 em 15 dias, garantido por contrato. Me chama que eu te passo o Pix.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-108",
+      "tipo_golpe": "investimento-falso",
+      "canal": "sms",
+      "data": "2026-01-30",
+      "texto": "[NOME], o Bitcoin vai dobrar e quem investir R$ 500,00 hoje recebe R$ 1.500,00 em uma semana. Garanta sua vaga no link, são só 20 vagas.",
+      "sinais": [
+        "promessa-dinheiro",
+        "pede-pagamento",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "bitcoin-dobrar-investimento.top",
+      "fonte": "denuncia-publica-2026"
+    },
+    {
+      "id": "GT-109",
+      "tipo_golpe": "pix-errado",
+      "canal": "whatsapp",
+      "data": "2026-02-07",
+      "texto": "Oi [NOME], tudo bem? Fiz um Pix errado de R$ 850,00 para você. Por favor, devolve para a mesma chave? Estou desesperado, era o dinheiro do aluguel.",
+      "sinais": [
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-110",
+      "tipo_golpe": "pix-errado",
+      "canal": "sms",
+      "data": "2026-03-25",
+      "texto": "[NOME], enviei R$ 1.200,00 por engano para sua chave Pix. Preciso do valor de volta hoje. Devolve no Pix [CHAVE]? Obrigado!",
+      "sinais": [
+        "urgencia",
+        "pede-pagamento"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-111",
+      "tipo_golpe": "pix-errado",
+      "canal": "whatsapp",
+      "data": "2026-04-30",
+      "texto": "Boa tarde [NOME], sou [NOME FICTICIO]. Transferi R$ 2.300,00 errado para você por engano. Pode devolver? Te passo os dados da conta para o estorno.",
+      "sinais": [
+        "urgencia",
+        "pede-pagamento",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-112",
+      "tipo_golpe": "pix-errado",
+      "canal": "sms",
+      "data": "2026-05-27",
+      "texto": "[NOME], o Pix de R$ 640,00 que caiu na sua conta foi um erro do banco. Para devolver, acesse o link e confirme a devolução com sua senha.",
+      "sinais": [
+        "pede-senha-codigo",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "devolucao-pix-erro.site",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-113",
+      "tipo_golpe": "pix-errado",
+      "canal": "whatsapp",
+      "data": "2026-06-19",
+      "texto": "[NOME], fiz um Pix de R$ 3.000,00 para a chave errada e caiu em você. O banco disse que só você pode devolver. Devolve agora, por favor?",
+      "sinais": [
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-114",
+      "tipo_golpe": "pix-errado",
+      "canal": "sms",
+      "data": "2026-07-22",
+      "texto": "ATENÇÃO [NOME]: um Pix de R$ 980,00 foi enviado por engano para sua conta. A devolução é obrigatória por lei. Regularize no link em até 24h.",
+      "sinais": [
+        "medo-bloqueio",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "devolucao-pix-obrigatoria.top",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-115",
+      "tipo_golpe": "pix-errado",
+      "canal": "whatsapp",
+      "data": "2026-08-29",
+      "texto": "Oi, tudo bem? Sou [NOME FICTICIO], fiz um Pix errado de R$ 1.750,00. Se devolver agora, te dou R$ 200,00 de recompensa. Pode ser?",
+      "sinais": [
+        "promessa-dinheiro",
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-116",
+      "tipo_golpe": "pix-errado",
+      "canal": "sms",
+      "data": "2026-09-26",
+      "texto": "[NOME], o banco identificou um Pix errado de R$ 420,00 na sua conta. Confirme a devolução no link com seus dados para evitar o bloqueio da conta.",
+      "sinais": [
+        "medo-bloqueio",
+        "pede-dados",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "banco-devolucao-pix.xyz",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-117",
+      "tipo_golpe": "pix-errado",
+      "canal": "whatsapp",
+      "data": "2026-10-15",
+      "texto": "[NOME], minha mãe idosa fez um Pix de R$ 900,00 errado para você. Ela está chorando, era o dinheiro do remédio. Devolve, por favor?",
+      "sinais": [
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-118",
+      "tipo_golpe": "pix-errado",
+      "canal": "sms",
+      "data": "2026-11-13",
+      "texto": "[NOME], Pix errado de R$ 1.100,00: o estorno expira em 2 horas. Acesse o link e autorize a devolução com o código que chegou por SMS.",
+      "sinais": [
+        "pede-senha-codigo",
+        "urgencia",
+        "link-suspeito"
+      ],
+      "dominio": "estorno-pix-autorizar.site",
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-119",
+      "tipo_golpe": "pix-errado",
+      "canal": "whatsapp",
+      "data": "2026-12-07",
+      "texto": "[NOME], fiz um Pix de R$ 2.000,00 errado e caiu na sua conta. É o dinheiro do 13º da minha família. Devolve hoje, por favor, estou desesperado.",
+      "sinais": [
+        "urgencia",
+        "remetente-incompativel"
+      ],
+      "dominio": null,
+      "fonte": "bc-fraudes-pix-2026"
+    },
+    {
+      "id": "GT-120",
+      "tipo_golpe": "pix-errado",
+      "canal": "sms",
+      "data": "2026-12-10",
+      "texto": "[NOME], um Pix de R$ 1.500,00 caiu errado na sua conta e o banco vai bloquear seu CPF se não devolver. Regularize no link agora.",
+      "sinais": [
+        "medo-bloqueio",
+        "urgencia",
+        "link-suspeito",
+        "pede-dados"
+      ],
+      "dominio": "pix-errado-regularizar.top",
+      "fonte": "bc-fraudes-pix-2026"
+    }
+  ]
+}

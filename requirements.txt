@@ -1,0 +1,2 @@
+# Dependências de runtime: nenhuma — o pacote usa só a stdlib do Python 3.12.
+# (Arquivo presente para o pip-audit do CI ter o que auditar.)

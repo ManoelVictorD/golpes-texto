@@ -1,0 +1,98 @@
+"""Testes de schema: o contrato do dataset é fail-closed."""
+
+import csv
+from pathlib import Path
+
+import pytest
+
+from golpes_texto.schema import (
+    CAMPOS,
+    DadoInvalidoError,
+    validar_dataset,
+    validar_linha,
+)
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def linha_valida(**sobrescrita):
+    base = {
+        "id": "GT-001",
+        "tipo_golpe": "correios-entrega",
+        "canal": "sms",
+        "data": "2026-12-03",
+        "texto": "Sua encomenda está retida. Pague a taxa no link.",
+        "sinais": "urgencia|pede-pagamento|link-suspeito",
+        "dominio": "rastreio-exemplo.site",
+        "fonte": "eset-correios-2026-12",
+    }
+    base.update(sobrescrita)
+    return base
+
+
+def test_linha_valida_passa():
+    saida = validar_linha(linha_valida())
+    assert saida["sinais"] == ["urgencia", "pede-pagamento", "link-suspeito"]
+    assert saida["id"] == "GT-001"
+
+
+@pytest.mark.parametrize("campo,valor", [
+    ("tipo_golpe", "golpe-novo"),
+    ("canal", "telegram"),
+    ("fonte", "boato"),
+    ("data", "2025-12-03"),
+    ("data", "2026-13-01"),
+    ("data", "03/12/2026"),
+    ("id", "GT-1"),
+    ("id", "XX-001"),
+    ("sinais", "urgencia|urgencia"),
+    ("sinais", "sinal-inventado"),
+    ("sinais", ""),
+    ("dominio", "correios.com.br"),
+    ("dominio", "https://exemplo.site"),
+    ("texto", "curto demais"),
+])
+def test_linha_invalida_rejeitada(campo, valor):
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha_valida(**{campo: valor}))
+
+
+def test_campo_extra_rejeitado():
+    linha = linha_valida()
+    linha["campo_novo"] = "x"
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha)
+
+
+def test_campo_ausente_rejeitado():
+    linha = linha_valida()
+    del linha["canal"]
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha)
+
+
+def test_link_suspeito_exige_dominio():
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha_valida(dominio=""))
+
+
+def test_ids_duplicados_rejeitados():
+    with pytest.raises(DadoInvalidoError):
+        validar_dataset([linha_valida(), linha_valida()])
+
+
+def test_dataset_bruto_tem_120_linhas_validas():
+    with open(RAIZ / "data" / "raw" / "mensagens_golpe.csv",
+              newline="", encoding="utf-8") as fh:
+        leitor = csv.DictReader(fh)
+        assert leitor.fieldnames == list(CAMPOS)
+        brutas = list(leitor)
+    assert len(brutas) == 120
+    validadas = validar_dataset(brutas)
+    assert len(validadas) == 120
+    # 10 tipos x 12 mensagens, 3 canais, 12 meses.
+    from collections import Counter
+    assert len({l["tipo_golpe"] for l in validadas}) == 10
+    assert set(Counter(l["tipo_golpe"] for l in validadas).values()) == {12}
+    assert set(l["canal"] for l in validadas) == {"sms", "whatsapp", "email"}
+    assert len({l["data"][:7] for l in validadas}) == 12

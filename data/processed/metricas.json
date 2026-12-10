@@ -1,0 +1,694 @@
+{
+  "versao_metricas": 1,
+  "total_mensagens": 120,
+  "tipos_golpe": 10,
+  "periodo": {
+    "inicio": "2026-01-08",
+    "fim": "2026-12-10"
+  },
+  "media_palavras_por_mensagem": 25.2,
+  "total_palavras": 3025,
+  "por_tipo": [
+    {
+      "tipo": "correios-entrega",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "decimo-terceiro",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "falsa-central-bancaria",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "falso-promotor",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "premio-sorteio",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "emprego-falso",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "boleto-falso",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "suporte-falso",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "investimento-falso",
+      "mensagens": 12,
+      "percentual": 10.0
+    },
+    {
+      "tipo": "pix-errado",
+      "mensagens": 12,
+      "percentual": 10.0
+    }
+  ],
+  "por_canal": [
+    {
+      "canal": "sms",
+      "mensagens": 50,
+      "percentual": 41.7
+    },
+    {
+      "canal": "whatsapp",
+      "mensagens": 44,
+      "percentual": 36.7
+    },
+    {
+      "canal": "email",
+      "mensagens": 26,
+      "percentual": 21.7
+    }
+  ],
+  "serie_mensal": [
+    {
+      "mes": "2026-01",
+      "mensagens": 6
+    },
+    {
+      "mes": "2026-02",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-03",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-04",
+      "mensagens": 7
+    },
+    {
+      "mes": "2026-05",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-06",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-07",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-08",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-09",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-10",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-11",
+      "mensagens": 8
+    },
+    {
+      "mes": "2026-12",
+      "mensagens": 35
+    }
+  ],
+  "por_fonte": [
+    {
+      "fonte": "denuncia-publica-2026",
+      "mensagens": 67
+    },
+    {
+      "fonte": "bc-fraudes-pix-2026",
+      "mensagens": 24
+    },
+    {
+      "fonte": "imprensa-2026-12",
+      "mensagens": 21
+    },
+    {
+      "fonte": "eset-correios-2026-12",
+      "mensagens": 8
+    }
+  ],
+  "sinais": [
+    {
+      "sinal": "urgencia",
+      "mensagens": 110,
+      "percentual": 91.7
+    },
+    {
+      "sinal": "link-suspeito",
+      "mensagens": 77,
+      "percentual": 64.2
+    },
+    {
+      "sinal": "remetente-incompativel",
+      "mensagens": 73,
+      "percentual": 60.8
+    },
+    {
+      "sinal": "pede-pagamento",
+      "mensagens": 63,
+      "percentual": 52.5
+    },
+    {
+      "sinal": "medo-bloqueio",
+      "mensagens": 47,
+      "percentual": 39.2
+    },
+    {
+      "sinal": "promessa-dinheiro",
+      "mensagens": 45,
+      "percentual": 37.5
+    },
+    {
+      "sinal": "pede-dados",
+      "mensagens": 35,
+      "percentual": 29.2
+    },
+    {
+      "sinal": "pede-senha-codigo",
+      "mensagens": 21,
+      "percentual": 17.5
+    }
+  ],
+  "termos_frequentes": [
+    {
+      "termo": "link",
+      "ocorrencias": 72,
+      "mensagens": 72
+    },
+    {
+      "termo": "conta",
+      "ocorrencias": 32,
+      "mensagens": 29
+    },
+    {
+      "termo": "pague",
+      "ocorrencias": 30,
+      "mensagens": 30
+    },
+    {
+      "termo": "pix",
+      "ocorrencias": 25,
+      "mensagens": 22
+    },
+    {
+      "termo": "confirme",
+      "ocorrencias": 23,
+      "mensagens": 23
+    },
+    {
+      "termo": "taxa",
+      "ocorrencias": 21,
+      "mensagens": 21
+    },
+    {
+      "termo": "dados",
+      "ocorrencias": 20,
+      "mensagens": 20
+    },
+    {
+      "termo": "senha",
+      "ocorrencias": 15,
+      "mensagens": 13
+    },
+    {
+      "termo": "boleto",
+      "ocorrencias": 15,
+      "mensagens": 12
+    },
+    {
+      "termo": "sera",
+      "ocorrencias": 13,
+      "mensagens": 13
+    },
+    {
+      "termo": "13o",
+      "ocorrencias": 13,
+      "mensagens": 13
+    },
+    {
+      "termo": "codigo",
+      "ocorrencias": 12,
+      "mensagens": 12
+    },
+    {
+      "termo": "informe",
+      "ocorrencias": 12,
+      "mensagens": 12
+    },
+    {
+      "termo": "ganhou",
+      "ocorrencias": 11,
+      "mensagens": 11
+    },
+    {
+      "termo": "sou",
+      "ocorrencias": 10,
+      "mensagens": 10
+    },
+    {
+      "termo": "errado",
+      "ocorrencias": 10,
+      "mensagens": 10
+    },
+    {
+      "termo": "entrega",
+      "ocorrencias": 9,
+      "mensagens": 8
+    },
+    {
+      "termo": "envie",
+      "ocorrencias": 9,
+      "mensagens": 9
+    },
+    {
+      "termo": "promotor",
+      "ocorrencias": 9,
+      "mensagens": 9
+    },
+    {
+      "termo": "correios",
+      "ocorrencias": 8,
+      "mensagens": 8
+    },
+    {
+      "termo": "regularize",
+      "ocorrencias": 8,
+      "mensagens": 8
+    },
+    {
+      "termo": "chegou",
+      "ocorrencias": 8,
+      "mensagens": 8
+    },
+    {
+      "termo": "receber",
+      "ocorrencias": 8,
+      "mensagens": 8
+    },
+    {
+      "termo": "salario",
+      "ocorrencias": 8,
+      "mensagens": 8
+    },
+    {
+      "termo": "me",
+      "ocorrencias": 8,
+      "mensagens": 8
+    },
+    {
+      "termo": "acesse",
+      "ocorrencias": 7,
+      "mensagens": 7
+    },
+    {
+      "termo": "pagamento",
+      "ocorrencias": 7,
+      "mensagens": 7
+    },
+    {
+      "termo": "sms",
+      "ocorrencias": 7,
+      "mensagens": 7
+    },
+    {
+      "termo": "valor",
+      "ocorrencias": 7,
+      "mensagens": 7
+    },
+    {
+      "termo": "processo",
+      "ocorrencias": 7,
+      "mensagens": 7
+    }
+  ],
+  "termos_por_tipo": {
+    "boleto-falso": [
+      {
+        "termo": "boleto",
+        "ocorrencias": 14
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 11
+      },
+      {
+        "termo": "pague",
+        "ocorrencias": 8
+      },
+      {
+        "termo": "venceu",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "corte",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "codigo",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "desconto",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "sera",
+        "ocorrencias": 2
+      }
+    ],
+    "correios-entrega": [
+      {
+        "termo": "correios",
+        "ocorrencias": 8
+      },
+      {
+        "termo": "taxa",
+        "ocorrencias": 8
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 7
+      },
+      {
+        "termo": "entrega",
+        "ocorrencias": 7
+      },
+      {
+        "termo": "encomenda",
+        "ocorrencias": 6
+      },
+      {
+        "termo": "pacote",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "pague",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "remetente",
+        "ocorrencias": 3
+      }
+    ],
+    "decimo-terceiro": [
+      {
+        "termo": "13o",
+        "ocorrencias": 11
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 7
+      },
+      {
+        "termo": "conta",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "confirme",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "valor",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "dados",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "informe",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "receber",
+        "ocorrencias": 3
+      }
+    ],
+    "emprego-falso": [
+      {
+        "termo": "link",
+        "ocorrencias": 7
+      },
+      {
+        "termo": "vaga",
+        "ocorrencias": 6
+      },
+      {
+        "termo": "pague",
+        "ocorrencias": 6
+      },
+      {
+        "termo": "salario",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "envie",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "taxa",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "selecionado",
+        "ocorrencias": 2
+      },
+      {
+        "termo": "dados",
+        "ocorrencias": 2
+      }
+    ],
+    "falsa-central-bancaria": [
+      {
+        "termo": "senha",
+        "ocorrencias": 7
+      },
+      {
+        "termo": "informe",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "conta",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "dados",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "pix",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "seguranca",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "codigo",
+        "ocorrencias": 3
+      }
+    ],
+    "falso-promotor": [
+      {
+        "termo": "promotor",
+        "ocorrencias": 9
+      },
+      {
+        "termo": "processo",
+        "ocorrencias": 6
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "ministerio",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "publico",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "acordo",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "caso",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "pague",
+        "ocorrencias": 3
+      }
+    ],
+    "investimento-falso": [
+      {
+        "termo": "link",
+        "ocorrencias": 8
+      },
+      {
+        "termo": "garantido",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "invista",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "mes",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "vagas",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "lucro",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "robo",
+        "ocorrencias": 2
+      },
+      {
+        "termo": "investimentos",
+        "ocorrencias": 2
+      }
+    ],
+    "pix-errado": [
+      {
+        "termo": "pix",
+        "ocorrencias": 12
+      },
+      {
+        "termo": "errado",
+        "ocorrencias": 8
+      },
+      {
+        "termo": "conta",
+        "ocorrencias": 7
+      },
+      {
+        "termo": "devolve",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "devolver",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "fiz",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "caiu",
+        "ocorrencias": 4
+      }
+    ],
+    "premio-sorteio": [
+      {
+        "termo": "ganhou",
+        "ocorrencias": 11
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 8
+      },
+      {
+        "termo": "taxa",
+        "ocorrencias": 6
+      },
+      {
+        "termo": "premio",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "pague",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "parabens",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "sorteio",
+        "ocorrencias": 3
+      },
+      {
+        "termo": "confirme",
+        "ocorrencias": 3
+      }
+    ],
+    "suporte-falso": [
+      {
+        "termo": "conta",
+        "ocorrencias": 9
+      },
+      {
+        "termo": "link",
+        "ocorrencias": 9
+      },
+      {
+        "termo": "sera",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "acesso",
+        "ocorrencias": 5
+      },
+      {
+        "termo": "confirme",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "senha",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "dados",
+        "ocorrencias": 4
+      },
+      {
+        "termo": "manter",
+        "ocorrencias": 3
+      }
+    ]
+  },
+  "taxas": {
+    "com_link_percentual": 64.2,
+    "com_urgencia_percentual": 91.7,
+    "pede_pagamento_percentual": 52.5,
+    "pede_dados_percentual": 29.2,
+    "pede_senha_codigo_percentual": 17.5,
+    "promessa_dinheiro_percentual": 37.5,
+    "medo_bloqueio_percentual": 39.2
+  },
+  "dominios_ficcionalizados": 77
+}

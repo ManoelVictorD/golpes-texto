@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Notebook executado (artefato gerado pelo teste; o notebook commitado
+# é o gerado por scripts/make_notebook.py, sem saídas)
+notebooks/*.nbconvert.ipynb
+
+# Sistema
+.DS_Store
