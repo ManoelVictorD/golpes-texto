@@ -22,7 +22,11 @@ def test_notebook_executa_sem_erro(tmp_path):
     with open(notebook_path, encoding="utf-8") as fh:
         notebook = nbformat.read(fh, as_version=4)
     executor = ExecutePreprocessor(timeout=120, kernel_name="python3")
-    executor.preprocess(notebook, {"metadata": {"path": str(copia)}})
+    # Como o CI (nbconvert CLI): o diretório de execução é o diretório do
+    # notebook, não a raiz do repo — o notebook tem que se virar sozinho.
+    executor.preprocess(
+        notebook,
+        {"metadata": {"path": str(copia / "notebooks")}})
     saidas = []
     for celula in notebook.cells:
         for saida in celula.get("outputs", []):
