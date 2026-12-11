@@ -1,4 +1,3 @@
-HTTP 200 — file README.md (9641 bytes, sha 085f655d2466f7c8c78be99f2575aeb74d4e0366):
 # golpes-texto — Os padrões linguísticos das mensagens de golpe brasileiras
 
 > **A dor:** ninguém catalogou os padrões linguísticos das mensagens de golpe brasileiras em dataset aberto. Dezembro de 2026 trouxe casos novos — o golpe dos Correios (taxa falsa de entrega), o golpe do 13º (falsa antecipação) e o falso promotor — e cada um deles chega com o mesmo vocabulário, os mesmos gatilhos e os mesmos pedidos. Sem um dataset, cada ferramenta de detecção (como o `checa-golpe`) treina e testa no escuro, e cada pessoa precisa aprender a reconhecer o golpe sozinha, depois de quase cair nele.
@@ -149,4 +148,5 @@ golpes-texto/
 ## Licença
 
 MIT — ver `LICENSE`.
+
 

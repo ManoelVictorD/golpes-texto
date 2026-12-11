@@ -1,4 +1,3 @@
-HTTP 200 — file THREAT-MODEL.md (4674 bytes, sha 273eaf3582f60db1e49070f3255c3fe7d9296425):
 # Modelo de Ameaças — golpes-texto
 
 ## Ativos ("joias da coroa")
@@ -45,4 +44,5 @@ HTTP 200 — file THREAT-MODEL.md (4674 bytes, sha 273eaf3582f60db1e49070f3255c3
 ## Exceções
 
 **Nenhuma.** Nenhum item da baseline está em exceção — todos os itens aplicáveis estão implementados e verificados. Nenhuma exceção existe sem autorização explícita do Manoel para aquele item específico, e não há nenhuma autorizada para este projeto.
+
 
