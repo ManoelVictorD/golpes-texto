@@ -130,6 +130,7 @@ golpes-texto/
 - CodeQL `security-extended` + SARIF, dependency review em PRs, actions fixadas por SHA + `actions.lock` verificado, OSSF Scorecard.
 - Dashboard: CSP restritiva via `<meta>` (sem diretiva válida só por header), nenhum recurso externo, dados inseridos com `textContent` (nunca interpretados como HTML), frame-buster em arquivo externo (nunca inline — o CSP bloquearia e o console registraria), console do navegador **totalmente silencioso** (verificado por leitura real com Chromium headless, incluindo interação com os filtros).
 - Ver `SECURITY.md`, `THREAT-MODEL.md` e `INCIDENT-RESPONSE.md`.
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/about/0lqqx8i7gw1ecotzm7zga8igh/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Limites honestos
 

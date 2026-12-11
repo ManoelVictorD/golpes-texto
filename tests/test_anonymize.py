@@ -28,6 +28,55 @@ def test_cnpj_detectado():
     assert "cnpj" in contem_pii("CNPJ 12.345.678/0001-90 da empresa")
 
 
+def test_cnpj_sem_formatacao_detectado():
+    # A21, passada 4: 14 dígitos seguidos também são CNPJ.
+    assert "cnpj" in contem_pii("CNPJ 11222333000181 da empresa")
+
+
+def test_telefone_com_ddi_detectado():
+    # A21, passada 4: telefone com DDI (+55) tem 12–13 dígitos.
+    assert "telefone" in contem_pii("me chama no 5511999999999")
+    assert "telefone" in contem_pii("me chama no +5511999999999")
+
+
+def test_cpf_com_espacos_detectado():
+    # A21, passada 4: CPF com espaços entre os grupos.
+    assert "cpf" in contem_pii("meu CPF é 123 456 789 09, pode conferir")
+    assert "cpf" in contem_pii("meu CPF é 123.456.789 09, pode conferir")
+
+
+def test_rg_detectado():
+    # A21, passada 4: RG formatado também é PII.
+    assert "rg" in contem_pii("meu RG é 12.345.678-9, anota aí")
+
+
+def test_cartao_detectado():
+    # A21, passada 4: cartão de 16 dígitos, com ou sem separadores.
+    assert "cartao" in contem_pii("cartão 4111111111111111 vence em breve")
+    assert "cartao" in contem_pii("cartão 4111 1111 1111 1111 vence em breve")
+
+
+def test_nome_com_zero_width_space_detectado():
+    # A21, passada 4: ZWSP entre "Olá" e o nome não esconde o nome.
+    assert "nome-proprio-suspeito" in contem_pii("Olá\u200bCarlos, tudo bem?")
+    assert "nome-proprio-suspeito" in contem_pii("Olá Carlos, tudo bem?")
+
+
+def test_cpf_fullwidth_detectado():
+    # A21, passada 4: dígitos fullwidth são normalizados (NFKC) antes
+    # da detecção.
+    assert "cpf" in contem_pii("meu CPF é １２３４５６７８９０９, pode conferir")
+
+
+def test_anonimizar_redige_novos_tipos():
+    saida = anonimizar_texto(
+        "CNPJ 11222333000181, tel 5511999999999, CPF 123 456 789 09, "
+        "RG 12.345.678-9, cartão 4111111111111111")
+    assert contem_pii(saida) == []
+    assert "[CNPJ]" in saida and "[TELEFONE]" in saida
+    assert "[CPF]" in saida and "[RG]" in saida and "[CARTAO]" in saida
+
+
 def test_url_marca_real_detectada():
     assert "url-marca-real" in contem_pii(
         "acesse https://www.correios.com.br/rastreio")

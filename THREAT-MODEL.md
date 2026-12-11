@@ -25,6 +25,7 @@
 | T10 | Notebook diverge do dashboard (números diferentes) | Notebook gerado por script a partir do mesmo pacote; testes comparam `metricas.json` recalculado × commitado × JSON do dashboard | `tests/test_metrics.py`, `tests/test_reproducibility.py` |
 | T11 | Texto não confiável no CI executa shell/agente com token (A34) | Nenhum workflow usa `github.event.*`, `ISSUE_*` ou `pull_request_target`; sem agente no CI | `grep -rn "pull_request_target\|github.event" .github/workflows/` |
 | T12 | Mensagem de erro vaza detalhe interno (A8) | Erros do pipeline são mensagens genéricas + contexto; sem stack trace em saída de usuário | Revisão de código dos scripts |
+- **A49 (canary):** PLANTADA 11/12 — URL: http://canarytokens.com/about/0lqqx8i7gw1ecotzm7zga8igh/post.jsp, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Canary do tipo credencial continua proibida (tripa o Gitleaks).
 
 ## Mapa OWASP (A30)
 
