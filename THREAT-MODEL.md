@@ -1,3 +1,4 @@
+HTTP 200 — file THREAT-MODEL.md (4674 bytes, sha 273eaf3582f60db1e49070f3255c3fe7d9296425):
 # Modelo de Ameaças — golpes-texto
 
 ## Ativos ("joias da coroa")
@@ -25,7 +26,10 @@
 | T10 | Notebook diverge do dashboard (números diferentes) | Notebook gerado por script a partir do mesmo pacote; testes comparam `metricas.json` recalculado × commitado × JSON do dashboard | `tests/test_metrics.py`, `tests/test_reproducibility.py` |
 | T11 | Texto não confiável no CI executa shell/agente com token (A34) | Nenhum workflow usa `github.event.*`, `ISSUE_*` ou `pull_request_target`; sem agente no CI | `grep -rn "pull_request_target\|github.event" .github/workflows/` |
 | T12 | Mensagem de erro vaza detalhe interno (A8) | Erros do pipeline são mensagens genéricas + contexto; sem stack trace em saída de usuário | Revisão de código dos scripts |
-- **A49 (canary):** PLANTADA 11/12 — URL: http://canarytokens.com/about/0lqqx8i7gw1ecotzm7zga8igh/post.jsp, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Canary do tipo credencial continua proibida (tripa o Gitleaks).
+
+### Sondagem silenciosa do repositório — canary token (A49)
+
+- **A49 (canary tokens):** PLANTADA 11/12 — URL: https://canarytokens.com/about/0lqqx8i7gw1ecotzm7zga8igh/post.jsp, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se a URL for acessada, um alerta vai para o e-mail de monitoramento.
 
 ## Mapa OWASP (A30)
 
@@ -41,3 +45,4 @@
 ## Exceções
 
 **Nenhuma.** Nenhum item da baseline está em exceção — todos os itens aplicáveis estão implementados e verificados. Nenhuma exceção existe sem autorização explícita do Manoel para aquele item específico, e não há nenhuma autorizada para este projeto.
+
