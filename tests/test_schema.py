@@ -96,3 +96,32 @@ def test_dataset_bruto_tem_120_linhas_validas():
     assert set(Counter(l["tipo_golpe"] for l in validadas).values()) == {12}
     assert set(l["canal"] for l in validadas) == {"sms", "whatsapp", "email"}
     assert len({l["data"][:7] for l in validadas}) == 12
+
+
+# --- Auditoria 12/12 (frente 3, grupo B): regressões de schema ---
+
+@pytest.mark.parametrize("campo,valor", [
+    ("data", "2026-02-31"),   # fevereiro não tem 31
+    ("data", "2026-04-31"),   # abril não tem 31
+    ("data", "2026-02-29"),   # 2026 não é bissexto
+    ("id", "GT-+01"),
+    ("id", "GT- 01"),
+    ("dominio", "Correios.com.br"),
+    ("dominio", "correios.com.br."),
+    ("dominio", "login.correios.com.br"),
+    ("dominio", "correios\t.com.br"),
+    ("dominio", "x@correios.com.br"),
+    ("dominio", "correios.com.br:443"),
+    ("dominio", "c\u043errios.com.br"),  # homoglifo cirílico
+    ("dominio", ".."),
+])
+def test_schema_rejeita_ofuscacoes(campo, valor):
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha_valida(**{campo: valor}))
+
+
+def test_texto_com_url_marca_sem_dominio_declarado_rejeitado():
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha_valida(
+            texto="acesse correios.com.br e pague a taxa agora mesmo",
+            sinais="urgencia", dominio=""))

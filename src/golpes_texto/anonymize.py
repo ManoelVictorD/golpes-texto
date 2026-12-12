@@ -9,13 +9,21 @@ entrar no dataset.
 
 Regra: PII detectado = linha rejeitada, nunca "limpa em silêncio".
 anonimizar_texto() existe para o fluxo de contribuição documentado no
-DATA-CARD.md — e seus testes provam que nada escapa.
+DATA-CARD.md — e seus testes provam que nada escapa. A invariante do
+fluxo é: contem_pii(anonimizar_texto(x)) == [] para todo x (auditoria
+12/12, frente 3: nome após saudação e URL de marca também são
+redigidos, não só detectados).
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
+
+try:  # homoglifos cirílicos/gregos já mapeados para a análise de termos
+    from .normalize import HOMOGLIFOS
+except ImportError:  # import como módulo solto (fuzz/scripts)
+    HOMOGLIFOS = {}
 
 # Marcadores permitidos no dataset (o único "dado pessoal" que aparece).
 MARCADORES_PERMITIDOS = ("[NOME]", "[NOME FICTICIO]", "[CPF]", "[TELEFONE]",
@@ -36,49 +44,125 @@ DOMINIOS_REAIS_PROIBIDOS = frozenset({
     "whatsapp.com", "instagram.com", "facebook.com", "gmail.com",
 })
 
-# CPF: 000.000.000-00 ou 11 dígitos seguidos (com checagem de dígitos
-# repetidos — 111.111.111-11 também é PII em potencial).
-_CPF_FORMATADO = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
+# CPF: grupos 3-3-3-2 com QUALQUER separador comum entre os grupos
+# (ponto, hífen, barra, underscore, espaço — "123-456-789-09",
+# "123/456/789/09", "123_456_789_09" são o mesmo CPF ofuscado) ou
+# 11 dígitos seguidos. Dígitos repetidos também são PII em potencial.
+_CPF_FORMATADO = re.compile(r"\b\d{3}[-./_ ]\d{3}[-./_ ]\d{3}[-./_ ]\d{2}\b")
 _CPF_SEQUENCIA = re.compile(r"(?<!\d)\d{11}(?!\d)")
-# CPF com espaços/pontos misturados ("123 456 789 09", "123.456.789 09").
-_CPF_ESPACOS = re.compile(r"\b\d{3}[.\s]\d{3}[.\s]\d{3}[-.\s]\d{2}\b")
 
-# Telefone brasileiro: (00) 90000-0000, 00 90000-0000, 00900000000.
-# A sequência nua cobre 10–13 dígitos: 10/11 sem DDI, 12/13 com DDI
-# ("5511999999999" = +55 11 99999-9999). 14 dígitos são CNPJ (outro
-# padrão) e 16 são cartão — nenhum deles cai aqui.
+# Telefone brasileiro: com/sem DDI (+55), DDD com/sem parênteses e
+# separadores espaço/ponto/hífen entre os grupos ("+55 11 99999 9999",
+# "11.99999.9999", "11 99999 9999"). A sequência nua cobre 10–13
+# dígitos: 10/11 sem DDI, 12/13 com DDI ("5511999999999"). 14 dígitos
+# são CNPJ e 15/16 são cartão — nenhum deles cai aqui. (?<!\d) impede
+# casar um pedaço de CEP/CPF/cartão como se fosse telefone.
 _TELEFONE = re.compile(
-    r"(?:\(\d{2}\)\s?|\b\d{2}\s)\d{4,5}-\d{4}\b|\b\d{10,13}\b"
+    r"(?<!\d)(?:\+55[\s.-]?)?\(?\d{2}\)?[\s.-]?\d{4,5}[\s.-]\d{4}\b"
+    r"|(?<!\d)\d{10,13}(?!\d)"
 )
 
-# RG formatado: 12.345.678-9 (alguns estados usam 9 dígitos no total).
-_RG = re.compile(r"\b\d{1,3}\.\d{3}\.\d{3}-[0-9Xx]\b")
+# RG: 12.345.678-9, 12 345 678 9 (espaços) e variantes com hífen.
+_RG = re.compile(r"\b\d{1,3}[. ]\d{3}[. ]\d{3}[- ][0-9Xx]\b")
 
-# Cartão: 16 dígitos nus ou em grupos de 4 com espaço/hífen. As bordas
+# Cartão: 16 dígitos (4-4-4-4), Amex 15 (4-6-5) e Diners 14 (4-6-4),
+# com espaço/hífen/ponto entre os grupos ou nus (15/16). As bordas
 # (?<!\d)/(?!\d) impedem casar dentro de sequências maiores (boleto).
-_CARTAO = re.compile(r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)")
+_CARTAO = re.compile(
+    r"(?<!\d)(?:\d{4}[ .-]\d{4}[ .-]\d{4}[ .-]\d{4}"
+    r"|\d{4}[ .-]\d{6}[ .-]\d{5}"
+    r"|\d{4}[ .-]\d{6}[ .-]\d{4}"
+    r"|\d{15,16})(?!\d)"
+)
 
-# E-mail.
-_EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+# E-mail, inclusive ofuscado com "[arroba]"/"(arroba)"/"arroba" no
+# lugar do @. Homoglifo no domínio ("gmаil.com" com а cirílico) é
+# resolvido antes, na normalização para detecção.
+_EMAIL = re.compile(
+    r"\b[A-Za-z0-9._%+-]+@"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+\b"
+)
+_EMAIL_ARROBA = re.compile(
+    r"\b[A-Za-z0-9._%+-]+\s*(?:\[arroba\]|\(arroba\)|\[at\]|\(at\)|\barroba\b)"
+    r"\s*[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+\b",
+    re.IGNORECASE,
+)
 
-# Chave Pix aleatória (UUID) e CNPJ.
+# Chave Pix aleatória (UUID) e CNPJ. O CNPJ alfanumérico (novo formato
+# a partir de 2026: 12 caracteres [0-9A-Z] + 2 dígitos verificadores,
+# ex.: 12.ABC.345/01DE-35) também é PII de empresa identificável.
 _UUID = re.compile(
     r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
     re.IGNORECASE,
 )
-_CNPJ = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
-# CNPJ sem formatação: 14 dígitos seguidos.
-_CNPJ_SEQUENCIA = re.compile(r"(?<!\d)\d{14}(?!\d)")
+_CNPJ = re.compile(r"\b[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}\b")
+# CNPJ sem formatação: 14 dígitos, ou alfanumérico nu (exige letra E
+# dígito nos 12 primeiros para não casar palavra/código qualquer).
+_CNPJ_SEQUENCIA = re.compile(
+    r"(?<!\d)\d{14}(?!\d)"
+    r"|(?<![0-9A-Z])(?=[0-9A-Z]{12}\d{2}(?![0-9A-Z]))"
+    r"(?=[0-9A-Z]*[A-Z])(?=[0-9A-Z]*\d)[0-9A-Z]{12}\d{2}"
+)
 
-# URL com domínio real de marca (http(s)://marca...). URLs com domínio
-# ficcionalizado são o conteúdo do dataset e passam — o schema veta os
-# domínios reais pelo nome, não pela presença de URL.
+# Placa de veículo: Mercosul (ABC1D23) e formato antigo (ABC-1234).
+_PLACA = re.compile(r"\b[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}\b")
+
+# CEP: 01310-100 (e "CEP 01310100" com a palavra-chave).
+_CEP = re.compile(r"\b\d{5}-\d{3}\b|\bcep[:\s]*\d{5}-?\d{3}\b", re.IGNORECASE)
+
+# URL/domínio real de marca em qualquer forma: com/sem esquema, com
+# subdomínio (login.correios.com.br), www, userinfo
+# (https://x@correios.com.br), porta e caminho. O domínio ficcionalizado
+# do dataset (rastreio-correios-pagamento.site) NÃO casa: a marca tem
+# que ser um rótulo inteiro seguido do TLD real, não pedaço de rótulo.
+_DOMINIOS_BASE = sorted(
+    {d.removeprefix("www.") for d in DOMINIOS_REAIS_PROIBIDOS},
+    key=len, reverse=True,
+)
 _URL_MARCA = re.compile(
-    r"https?://(?:www\.)?(?:correios|gov|caixa|bb|bradesco|itau|santander|"
-    r"nubank|mercadolivre|amazon|shopee|whatsapp|instagram|facebook)"
-    r"\.[a-z.]+",
+    r"(?<![A-Za-z0-9-])(?:https?://(?:[^\s/@]+@)?)?"
+    r"(?:[A-Za-z0-9-]+\.)*"
+    r"(?:" + "|".join(re.escape(d) for d in _DOMINIOS_BASE) + r")"
+    r"(?::\d{1,5})?(?:/[^\s]*)?",
     re.IGNORECASE,
 )
+
+# Nome próprio após saudação: "Olá João,", "Oi Carlos,", "Prezado(a)
+# Carlos,", "Olá carlos," (minúsculo também é nome). Palavras comuns
+# após saudação ("Prezado cliente,", "Olá pessoal,") não são nome.
+# Nome capitalizado/acentuado casa com ou sem vírgula; nome minúsculo
+# só com vírgula depois (senão "olá sua conta" viraria falso positivo).
+_SAUDACAO = (
+    r"(?:Ol[aá]|Oi|Prezado\(a\)|Prezada\(o\)|Prezado|Prezada|"
+    r"Bom dia|Boa tarde|Boa noite|Sr\.?|Sra\.?|Senhor|Senhora)"
+)
+_LETRA = r"[^\W\d_]"
+_NOME = _LETRA + r"(?:['-]" + _LETRA + r"|" + _LETRA + r"){1,}"
+_NOME_CAPITALIZADO = re.compile(
+    r"\b(?P<saudacao>" + _SAUDACAO + r")\s+"
+    r"(?P<nome>[A-ZÀ-ÖØ-Þ]" + _LETRA + r"+(?:['-]" + _LETRA + r"+)?)\b"
+)
+_NOME_MINUSCULO = re.compile(
+    r"\b(?P<saudacao>" + _SAUDACAO + r")\s+(?P<nome>" + _NOME + r")\s*,"
+)
+_NAO_E_NOME = frozenset({
+    "cliente", "clientes", "pessoal", "senhor", "senhora", "amigo",
+    "amiga", "usuario", "usuário", "titular", "beneficiario",
+    "beneficiário", "contribuinte", "voce", "você", "todos", "todas",
+    "equipe", "time", "gente", "aqui", "sou", "tudo", "bem", "sua",
+    "seu", "minha", "meu", "nossa", "nosso", "da", "do", "de",
+})
+
+
+def _achar_nome(texto: str):
+    """Match de nome após saudação (ou None), ignorando palavra comum."""
+    for padrao in (_NOME_CAPITALIZADO, _NOME_MINUSCULO):
+        for m in padrao.finditer(texto):
+            if m.group("nome").lower() not in _NAO_E_NOME:
+                return m
+    return None
 
 
 def _sem_marcadores(texto: str) -> str:
@@ -89,18 +173,54 @@ def _sem_marcadores(texto: str) -> str:
     return saida
 
 
+# Caracteres invisíveis/de formato: zero-width, marcas de direção
+# (LRM/RLM/ALM), controles bidirecionais e isolados, CGJ (U+034F),
+# seletores de variação (U+FE0F etc.), soft hyphen, tag characters.
+_INVISIVEIS = (
+    r"\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180e"
+    r"\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f"
+    r"\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff9-\ufffb"
+    r"\U000e0001\U000e0020-\U000e007f\U000e0100-\U000e01ef"
+)
+_HOMOGLIFO_TABLE = {ord(k): v for k, v in HOMOGLIFOS.items()}
+_INVISIVEL_ENTRE_DIGITOS = re.compile(r"(?<=\d)[" + _INVISIVEIS + r"]+(?=\d)")
+_INVISIVEL = re.compile(r"[" + _INVISIVEIS + r"]")
+
+
 def _normalizar_para_deteccao(texto: str) -> str:
-    """Normaliza o texto SÓ para a detecção de PII (A21, passada 4).
+    """Normaliza o texto SÓ para a detecção de PII (A21, passadas 4+).
 
     Um atacante pode ofuscar o PII com caracteres que o olho não vê:
-    dígitos fullwidth ("１１２２..."), zero-width space entre saudação e
-    nome ("Olá\u200bCarlos") ou entre os dígitos. NFKC converte fullwidth
-    para ASCII e os caracteres de formato invisíveis viram espaço (não
-    são removidos — "Olá\u200bCarlos" sem o espaço viraria "OláCarlos" e
-    o padrão de nome deixaria de casar).
+    dígitos fullwidth ("１１２２..."), invisíveis entre saudação e nome
+    ("Olá\\u200eCarlos", LRM/CGJ/variation selector/bidi) ou no meio
+    dos dígitos ("1\\u200b23.456.789-09", "123\\u200e456..."), e
+    homoglifos ("gmаil.com" com а cirílico). NFKC converte fullwidth
+    para ASCII; homoglifos viram a letra latina; invisível entre
+    dígitos é REMOVIDO (junta os dígitos de novo) e os demais viram
+    espaço (não são removidos — "Olá\\u200bCarlos" sem o espaço
+    viraria "OláCarlos" e o padrão de nome deixaria de casar).
     """
     saida = unicodedata.normalize("NFKC", texto)
-    return re.sub(r"[\u200b-\u200d\ufeff\u2060\u180e\u00ad]", " ", saida)
+    if HOMOGLIFOS:
+        saida = saida.translate(_HOMOGLIFO_TABLE)
+    saida = _INVISIVEL_ENTRE_DIGITOS.sub("", saida)
+    return _INVISIVEL.sub(" ", saida)
+
+
+def _eh_dominio_de_email(texto: str, inicio: int) -> bool:
+    """True se o domínio de marca é só o domínio de um e-mail escrito
+    ("joao@gmail.com", "joao [arroba] gmail.com") — aí o achado é
+    e-mail, não URL. Com esquema/userinfo ("https://x@correios...")
+    continua sendo URL de marca."""
+    antes = texto[:inicio].rstrip().lower()
+    return antes.endswith(("@", "[arroba]", "(arroba)", "arroba"))
+
+
+def _achar_url_marca(texto: str):
+    for m in _URL_MARCA.finditer(texto):
+        if "://" in m.group(0) or not _eh_dominio_de_email(texto, m.start()):
+            return m
+    return None
 
 
 def contem_pii(texto: str) -> list:
@@ -114,12 +234,11 @@ def contem_pii(texto: str) -> list:
         return ["tipo-invalido"]
     limpo = _normalizar_para_deteccao(_sem_marcadores(texto))
     achados = []
-    if (_CPF_FORMATADO.search(limpo) or _CPF_SEQUENCIA.search(limpo)
-            or _CPF_ESPACOS.search(limpo)):
+    if _CPF_FORMATADO.search(limpo) or _CPF_SEQUENCIA.search(limpo):
         achados.append("cpf")
     if _TELEFONE.search(limpo):
         achados.append("telefone")
-    if _EMAIL.search(limpo):
+    if _EMAIL.search(limpo) or _EMAIL_ARROBA.search(limpo):
         achados.append("email")
     if _UUID.search(limpo):
         achados.append("chave-pix-uuid")
@@ -129,13 +248,13 @@ def contem_pii(texto: str) -> list:
         achados.append("rg")
     if _CARTAO.search(limpo):
         achados.append("cartao")
-    if _URL_MARCA.search(limpo):
+    if _PLACA.search(limpo):
+        achados.append("placa")
+    if _CEP.search(limpo):
+        achados.append("cep")
+    if _achar_url_marca(limpo):
         achados.append("url-marca-real")
-    # Nome próprio fora de marcador: o dataset usa [NOME]; um nome em
-    # texto corrido após "Olá"/"Prezado" é suspeito. Só sinaliza quando
-    # o padrão é "Olá X," / "Prezado X," com palavra capitalizada —
-    # padrão típico de saudação com nome real.
-    if re.search(r"\b(?:Ol[aá]|Prezado|Prezada|Sr\.?|Sra\.?)\s+[A-Z][a-z]{2,}\b", limpo):
+    if _achar_nome(limpo):
         achados.append("nome-proprio-suspeito")
     return achados
 
@@ -145,21 +264,43 @@ def anonimizar_texto(texto: str) -> str:
 
     Nunca é usado para "consertar" linha do dataset commitado — lá a
     regra é rejeitar (ver schema.validar_linha). O texto passa pela mesma
-    normalização da detecção (NFKC + caracteres invisíveis → espaço), por
-    isso a saída pode diferir do original em caracteres de compatibilidade
-    — o PII ofuscado é redigido do mesmo jeito.
+    normalização da detecção (NFKC + homoglifos + invisíveis), por isso
+    a saída pode diferir do original em caracteres de compatibilidade —
+    o PII ofuscado é redigido do mesmo jeito. TUDO que contem_pii
+    detecta é redigido aqui (inclusive nome após saudação e URL de
+    marca): contem_pii(anonimizar_texto(x)) == [].
     """
     if not isinstance(texto, str):
         raise TypeError("anonimizar_texto espera string")
     saida = _normalizar_para_deteccao(texto)
-    saida = _CPF_FORMATADO.sub("[CPF]", saida)
-    saida = _CPF_ESPACOS.sub("[CPF]", saida)
-    saida = _CPF_SEQUENCIA.sub("[CPF]", saida)
+    # Ordem importa: padrões mais específicos/longos primeiro, para um
+    # pedaço de CNPJ/cartão/CEP não ser comido como telefone/CPF.
+    def _trocar_url(m: re.Match) -> str:
+        if "://" in m.group(0) or not _eh_dominio_de_email(m.string, m.start()):
+            return "[URL]"
+        return m.group(0)  # domínio de e-mail: quem redige é o padrão de e-mail
+
+    saida = _URL_MARCA.sub(_trocar_url, saida)
+    saida = _EMAIL.sub("[EMAIL]", saida)
+    saida = _EMAIL_ARROBA.sub("[EMAIL]", saida)
+    saida = _URL_MARCA.sub(_trocar_url, saida)
     saida = _CNPJ.sub("[CNPJ]", saida)
     saida = _CNPJ_SEQUENCIA.sub("[CNPJ]", saida)
-    saida = _RG.sub("[RG]", saida)
     saida = _CARTAO.sub("[CARTAO]", saida)
+    saida = _CPF_FORMATADO.sub("[CPF]", saida)
+    saida = _CPF_SEQUENCIA.sub("[CPF]", saida)
+    saida = _RG.sub("[RG]", saida)
+    saida = _CEP.sub("[CEP]", saida)
+    saida = _PLACA.sub("[PLACA]", saida)
     saida = _TELEFONE.sub("[TELEFONE]", saida)
-    saida = _EMAIL.sub("[EMAIL]", saida)
     saida = _UUID.sub("[CHAVE]", saida)
+    # Nome após saudação: mantém a saudação, troca só o nome.
+    for padrao in (_NOME_CAPITALIZADO, _NOME_MINUSCULO):
+        def _trocar(m: re.Match) -> str:
+            if m.group("nome").lower() in _NAO_E_NOME:
+                return m.group(0)
+            inicio, fim = m.span("nome")
+            return m.group(0)[: inicio - m.start()] + "[NOME]" + m.group(0)[fim - m.start():]
+
+        saida = padrao.sub(_trocar, saida)
     return saida

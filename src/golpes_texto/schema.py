@@ -8,6 +8,9 @@ em silêncio nem "corrigida" por adivinhação.
 
 from __future__ import annotations
 
+import datetime
+import re
+
 TIPOS_GOLPE = (
     "correios-entrega",
     "decimo-terceiro",
@@ -95,13 +98,10 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
             raise DadoInvalidoError(f"{prefixo}campo nulo: {campo}")
 
     ident = linha["id"]
-    if not isinstance(ident, str) or not ident.startswith("GT-"):
+    # GT-NNN estrito: int(" +01")/int("+01") aceitavam "GT- 01"/"GT-+01".
+    if not isinstance(ident, str) or not re.fullmatch(r"GT-\d{3}", ident):
         raise DadoInvalidoError(f"{prefixo}id inválido: {ident!r}")
-    try:
-        numero = int(ident[3:])
-    except ValueError:
-        raise DadoInvalidoError(f"{prefixo}id inválido: {ident!r}") from None
-    if not 1 <= numero <= 999 or len(ident) != 6:
+    if not 1 <= int(ident[3:]) <= 999:
         raise DadoInvalidoError(f"{prefixo}id inválido: {ident!r}")
 
     if linha["tipo_golpe"] not in TIPOS_GOLPE:
@@ -119,8 +119,10 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
     ano, mes, dia = data[0:4], data[5:7], data[8:10]
     if data[4] != "-" or data[7] != "-" or not (ano + mes + dia).isdigit():
         raise DadoInvalidoError(f"{prefixo}data inválida: {data!r}")
-    if not (1 <= int(mes) <= 12 and 1 <= int(dia) <= 31):
-        raise DadoInvalidoError(f"{prefixo}data inválida: {data!r}")
+    try:
+        datetime.date(int(ano), int(mes), int(dia))
+    except ValueError:
+        raise DadoInvalidoError(f"{prefixo}data inválida: {data!r}") from None
     if not DATA_MINIMA <= data <= DATA_MAXIMA:
         raise DadoInvalidoError(f"{prefixo}data fora de 2026: {data!r}")
 
@@ -149,15 +151,32 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
     if not isinstance(dominio, str):
         raise DadoInvalidoError(f"{prefixo}dominio não é string")
     if dominio:
-        if dominio in DOMINIOS_REAIS_PROIBIDOS:
+        # Hostname ASCII minúsculo estrito, rótulo a rótulo: rejeita
+        # caixa alta, ponto final, tab/espaço, "@" (userinfo), porta,
+        # "..", homoglifo (não-ASCII) e esquema/caminho — tudo isso
+        # passava e fazia o domínio declarado divergir do real.
+        rotulo = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+        if (len(dominio) > 253
+                or not re.fullmatch(rf"{rotulo}(?:\.{rotulo})*\.[a-z]{{2,}}", dominio)):
+            raise DadoInvalidoError(f"{prefixo}dominio malformado: {dominio!r}")
+        # Domínio real de marca E qualquer subdomínio dele
+        # (login.correios.com.br é infraestrutura real do mesmo jeito).
+        if any(dominio == base or dominio.endswith("." + base)
+               for base in {d.removeprefix("www.") for d in DOMINIOS_REAIS_PROIBIDOS}):
             raise DadoInvalidoError(
                 f"{prefixo}dominio real de marca proibido: {dominio!r}"
             )
-        if " " in dominio or "/" in dominio or dominio.startswith("http"):
-            raise DadoInvalidoError(f"{prefixo}dominio malformado: {dominio!r}")
-        if "." not in dominio:
-            raise DadoInvalidoError(f"{prefixo}dominio sem TLD: {dominio!r}")
-    # Se há link no texto, o domínio tem que estar declarado.
+    # Se há link no texto, o domínio tem que estar declarado — pelo
+    # sinal link-suspeito OU por URL/domínio escrito no próprio texto
+    # (URL de marca no texto já cai em contem_pii; domínio ficcionalizado
+    # escrito no texto sem declaração também é inconsistência).
+    if not dominio and re.search(
+            r"https?://|www\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*"
+            r"\.(?:com\.br|com|site|top|xyz|net|org|info|online)\b",
+            texto, re.IGNORECASE):
+        raise DadoInvalidoError(
+            f"{prefixo}texto com URL/domínio sem dominio declarado"
+        )
     if "link-suspeito" in lista_sinais and not dominio:
         raise DadoInvalidoError(
             f"{prefixo}sinal link-suspeito sem dominio declarado"
