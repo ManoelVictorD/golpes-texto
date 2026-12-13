@@ -188,3 +188,32 @@ jobs:
         with:
           name: sbom
           path: sbom.json
+
+  console:
+    name: Console silencioso (A39)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+      # A39 — console TOTALMENTE silencioso (zero mensagens), leitura
+      # real via CDP no Chrome do runner (scripts/console-check.mjs).
+      - name: Console silencioso (A39)
+        run: |
+          python3 -m http.server 4173 --directory docs > /tmp/preview.log 2>&1 &
+          SERVE_PID=$!
+          trap 'kill $SERVE_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:4173/ && break
+            sleep 1
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:4173/
+          node scripts/console-check.mjs http://127.0.0.1:4173/
