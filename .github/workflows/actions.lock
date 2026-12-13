@@ -42,6 +42,7 @@ workflows:
     '.github/workflows/zap.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25'
+    '.github/workflows/uptime.yml': []
 dependencies:
     'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020':
         ref: 'v4.4.0'
