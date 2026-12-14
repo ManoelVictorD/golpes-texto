@@ -14,7 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from golpes_texto.analyze import calcular_metricas  # noqa: E402
+from golpes_texto.analyze import calcular_metricas
+from golpes_texto.export import celula_csv_segura  # noqa: E402
 from golpes_texto.schema import validar_dataset  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -36,7 +37,10 @@ def main() -> int:
                   encoding="utf-8") as fh:
             escritor = csv.DictWriter(fh, fieldnames=list(campos))
             escritor.writeheader()
-            escritor.writerows(registros)
+            escritor.writerows(
+                {campo: celula_csv_segura(valor) for campo, valor in r.items()}
+                for r in registros
+            )
 
     escrever_csv("termos_frequentes.csv", ("termo", "ocorrencias", "mensagens"),
                  metricas["termos_frequentes"])

@@ -106,6 +106,53 @@ _CNPJ_SEQUENCIA = re.compile(
     r"(?=[0-9A-Z]*[A-Z])(?=[0-9A-Z]*\d)[0-9A-Z]{12}\d{2}"
 )
 
+# Boleto: linha digitável (47 dígitos, grupos com espaço/ponto) e código
+# de barras (44) / arrecadação (48). Sequência nua de 44/47/48 dígitos ou
+# grupos separados por espaço/ponto somando esses totais — o padrão de
+# grupos exige pelo menos 5 grupos para não casar telefone/cartão.
+_BOLETO_SEQUENCIA = re.compile(r"(?<!\d)\d{44}(?!\d)|(?<!\d)\d{47,48}(?!\d)")
+# Candidato agrupado (espaço/ponto/hífen entre grupos); só é boleto se o
+# total de dígitos for 44, 47 ou 48 — conferido em _eh_boleto_agrupado.
+_BOLETO_GRUPOS = re.compile(r"(?<!\d)(?:\d+[. \-]\s*){3,}\d+(?!\d)")
+
+
+def _eh_boleto_agrupado(trecho: str) -> bool:
+    return sum(c.isdigit() for c in trecho) in (44, 47, 48)
+
+
+def _achar_boleto(texto: str) -> bool:
+    if _BOLETO_SEQUENCIA.search(texto):
+        return True
+    return any(_eh_boleto_agrupado(m.group(0)) for m in _BOLETO_GRUPOS.finditer(texto))
+
+# Agência/conta com palavra-chave: "Agência 1234 conta 56789-0",
+# "ag 1234-5 cc 123456", "conta corrente 12345-6". Exige a palavra-chave
+# para não casar qualquer número solto.
+_AGENCIA_CONTA = re.compile(
+    r"\b(?:ag[êe]ncia|ag\.?|conta(?:\s+corrente|\s+poupan[çc]a)?|cc|c/c)"
+    r"[:\s]*\d{3,}(?:[- ]\d)?\b",
+    re.IGNORECASE,
+)
+
+# Data de nascimento com palavra-chave: "Nascimento 12/03/1985",
+# "nascido em 12.03.1985", "data de nascimento: 1985-03-12".
+_NASCIMENTO = re.compile(
+    r"\b(?:data\s+de\s+)?(?:nascimento|nascido|nascida|anivers[áa]rio)"
+    r"\b[^0-9]{0,12}(?:\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{4}-\d{2}-\d{2})",
+    re.IGNORECASE,
+)
+
+# Nome próprio capitalizado em contexto de conta/titular (fora de
+# saudação): "Conta de João Silva foi bloqueada", "titular Maria Souza",
+# "em nome de Carlos Pereira". Exige 2+ palavras capitalizadas (nome +
+# sobrenome) após a palavra de contexto — "conta do Banco Central" é
+# falso positivo aceitável (fail-closed, revisão humana).
+_NOME_CONTEXTO = re.compile(
+    r"\b(?i:conta|titular|cliente|benefici[áa]rio|em nome|nome)"
+    r"\s+(?i:de|do|da|:)\s*"
+    r"(?P<nome>[A-ZÀ-ÖØ-Þ][^\W\d_]+(?:\s+(?:de|da|do|dos|das)\s+[^\W\d_]+|\s+[A-ZÀ-ÖØ-Þ][^\W\d_]+)+)",
+)
+
 # Placa de veículo: Mercosul (ABC1D23) e formato antigo (ABC-1234).
 _PLACA = re.compile(r"\b[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}\b")
 
@@ -254,7 +301,13 @@ def contem_pii(texto: str) -> list:
         achados.append("cep")
     if _achar_url_marca(limpo):
         achados.append("url-marca-real")
-    if _achar_nome(limpo):
+    if _achar_boleto(limpo):
+        achados.append("boleto")
+    if _AGENCIA_CONTA.search(limpo):
+        achados.append("agencia-conta")
+    if _NASCIMENTO.search(limpo):
+        achados.append("data-nascimento")
+    if _achar_nome(limpo) or _NOME_CONTEXTO.search(limpo):
         achados.append("nome-proprio-suspeito")
     return achados
 
@@ -284,6 +337,12 @@ def anonimizar_texto(texto: str) -> str:
     saida = _EMAIL.sub("[EMAIL]", saida)
     saida = _EMAIL_ARROBA.sub("[EMAIL]", saida)
     saida = _URL_MARCA.sub(_trocar_url, saida)
+    saida = _BOLETO_GRUPOS.sub(
+        lambda m: "[BOLETO]" if _eh_boleto_agrupado(m.group(0)) else m.group(0), saida
+    )
+    saida = _BOLETO_SEQUENCIA.sub("[BOLETO]", saida)
+    saida = _NASCIMENTO.sub("[NASCIMENTO]", saida)
+    saida = _AGENCIA_CONTA.sub("[CONTA]", saida)
     saida = _CNPJ.sub("[CNPJ]", saida)
     saida = _CNPJ_SEQUENCIA.sub("[CNPJ]", saida)
     saida = _CARTAO.sub("[CARTAO]", saida)
@@ -294,6 +353,12 @@ def anonimizar_texto(texto: str) -> str:
     saida = _PLACA.sub("[PLACA]", saida)
     saida = _TELEFONE.sub("[TELEFONE]", saida)
     saida = _UUID.sub("[CHAVE]", saida)
+    # Nome em contexto de conta/titular: mantém o contexto, troca o nome.
+    def _trocar_contexto(m: re.Match) -> str:
+        inicio, fim = m.span("nome")
+        return m.group(0)[: inicio - m.start()] + "[NOME]" + m.group(0)[fim - m.start():]
+
+    saida = _NOME_CONTEXTO.sub(_trocar_contexto, saida)
     # Nome após saudação: mantém a saudação, troca só o nome.
     for padrao in (_NOME_CAPITALIZADO, _NOME_MINUSCULO):
         def _trocar(m: re.Match) -> str:

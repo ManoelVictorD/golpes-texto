@@ -200,3 +200,29 @@ def test_anonimizar_remove_nome_e_url_marca():
     saida = anonimizar_texto("Olá Maria, acesse https://correios.com.br/pague")
     assert "Maria" not in saida and "correios.com.br" not in saida
     assert contem_pii(saida) == []
+
+
+# --- Auditoria 14/12 (bloco B): boleto, agência/conta, nome, nascimento ---
+def test_boleto_agencia_nome_nascimento_detectados_e_redigidos():
+    casos = {
+        "boleto": [
+            "Pague o boleto 34191790010104351004791020150008291070026000 hoje",
+            "linha digitavel 34191.79001 01043.510047 91020.150008 2 91070000026000",
+        ],
+        "agencia-conta": ["Agência 1234 conta 56789-0 foi bloqueada"],
+        "nome-proprio-suspeito": ["Conta de João Silva foi bloqueada, regularize"],
+        "data-nascimento": ["Confirme: Nascimento 12/03/1985 para liberar"],
+    }
+    for tipo, textos in casos.items():
+        for texto in textos:
+            assert tipo in contem_pii(texto), texto
+            assert contem_pii(anonimizar_texto(texto)) == [], texto
+
+
+def test_sem_falso_positivo_nos_novos_padroes():
+    for texto in (
+        "Sua conta foi bloqueada, regularize pelo aplicativo oficial",
+        "O boleto vence amanhã, pague pelo aplicativo do banco",
+        "Aniversário da loja: 50% de desconto hoje",
+    ):
+        assert contem_pii(texto) == [], texto

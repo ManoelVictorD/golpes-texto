@@ -19,6 +19,18 @@ import json
 VERSAO_EXPORT = 1
 
 
+def celula_csv_segura(valor: object) -> object:
+    """Neutraliza fórmula de planilha em célula CSV (auditoria 14/12).
+
+    Célula de texto começando com = + - @ | (com ou sem espaço antes)
+    ganha apóstrofo: quem abre o dataset em Excel/Sheets não executa
+    fórmula plantada numa mensagem contribuída.
+    """
+    if isinstance(valor, str) and valor.lstrip()[:1] in ("=", "+", "-", "@", "|"):
+        return "'" + valor
+    return valor
+
+
 def exportar_dataset(linhas: list) -> dict:
     """Monta o documento JSON de exportação a partir das linhas validadas."""
     mensagens = []

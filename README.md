@@ -38,7 +38,7 @@ python3 scripts/render_dashboard.py
 # 5. Regenerar o notebook (nunca editado à mão)
 python3 scripts/make_notebook.py
 
-# 6. Rodar os testes (46 testes)
+# 6. Rodar os testes
 .venv/bin/python -m pytest -q
 
 # 7. Verificar o console silencioso do dashboard (Chromium headless real)
@@ -81,7 +81,7 @@ golpes-texto/
 │   ├── normalize.py  # normalização (homoglifos, invisíveis, stopwords)
 │   ├── analyze.py    # cálculo das métricas (fonte única da verdade)
 │   └── export.py     # export JSON compatível com o checa-golpe
-├── tests/                        # 46 testes
+├── tests/                        # suíte de testes
 ├── DATA-CARD.md                  # o que o dataset é (e o que não é)
 └── docs/
     ├── architecture.md  docs/metodologia.md  docs/fontes.md
@@ -121,7 +121,7 @@ golpes-texto/
 | Anonimização | `src/golpes_texto/anonymize.py` | 2ª barreira (detecção de PII) |
 | Notebook | Jupyter, gerado por script | nunca diverge do pacote |
 | Dashboard | HTML + CSS + JS vanilla | estático, offline, sem recurso externo |
-| Testes | pytest 9.2.0 | 46 testes (schema, PII, métricas, reprodutibilidade, dashboard) |
+| Testes | pytest 9.2.0 | suíte completa (schema, PII, métricas, reprodutibilidade, dashboard, manifesto) |
 
 ## Segurança
 
@@ -150,3 +150,6 @@ golpes-texto/
 MIT — ver `LICENSE`.
 
 
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

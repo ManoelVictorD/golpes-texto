@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from golpes_texto.export import escrever_json, exportar_dataset  # noqa: E402
+from golpes_texto.export import celula_csv_segura, escrever_json, exportar_dataset  # noqa: E402
 from golpes_texto.schema import validar_dataset  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -58,8 +58,8 @@ def main(argv=None) -> int:
         escritor.writeheader()
         for linha in linhas:
             escritor.writerow({
-                **linha,
-                "sinais": "|".join(linha["sinais"]),
+                campo: celula_csv_segura(valor)
+                for campo, valor in {**linha, "sinais": "|".join(linha["sinais"])}.items()
             })
     escrever_json(exportar_dataset(linhas), str(JSON_EXPORT))
     print(f"escrito {CSV_PROCESSADO} e {JSON_EXPORT}")

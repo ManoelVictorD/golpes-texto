@@ -166,6 +166,43 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
             raise DadoInvalidoError(
                 f"{prefixo}dominio real de marca proibido: {dominio!r}"
             )
+    # Domínio ficcionalizado por padrão permitido (auditoria 14/12):
+    # TLD reservado (.example/.invalid/.test), TLD suspeito do padrão do
+    # dataset (.site/.top/.xyz) com slug descritivo (2+ hífens), ou
+    # marcador explícito (exemplo/ficticio/ficcional). Domínio "limpo"
+    # de aparência real (ex.: outro-dominio.com, loja123.com.br) é
+    # recusado: pode ser infraestrutura real de golpe ou de terceiro.
+    if dominio:
+        rotulos = dominio.split(".")
+        tld = rotulos[-1]
+        registravel = rotulos[-2] if len(rotulos) >= 2 else ""
+        ficcional = (
+            tld in ("example", "invalid", "test", "local")
+            or any(m in dominio for m in ("exemplo", "ficticio", "ficcional"))
+            or (tld in ("site", "top", "xyz") and registravel.count("-") >= 2)
+            or registravel.count("-") >= 2 and tld in ("com", "online", "info", "click", "link")
+        )
+        if not ficcional:
+            raise DadoInvalidoError(
+                f"{prefixo}dominio sem marcador de ficcionalizacao: {dominio!r}"
+            )
+    # Domínio escrito no texto tem que ser EXATAMENTE o declarado
+    # (auditoria 14/12): divergência texto x campo é inconsistência.
+    dominios_no_texto = {
+        m.group(0).lower().removeprefix("www.")
+        for m in re.finditer(
+            r"(?<![A-Za-z0-9-])(?:https?://(?:[^\s/@]+@)?)?"
+            r"((?:[a-z0-9-]+\.)+(?:com\.br|com|site|top|xyz|net|org|info|online|example|invalid|test))"
+            r"(?::\d{1,5})?(?:/[^\s]*)?",
+            texto, re.IGNORECASE,
+        )
+    }
+    # E-mail no texto já cai em contem_pii; aqui só domínio de link.
+    dominios_no_texto = {d for d in dominios_no_texto if "@" not in d}
+    if dominios_no_texto and dominios_no_texto != {dominio}:
+        raise DadoInvalidoError(
+            f"{prefixo}dominio do texto {sorted(dominios_no_texto)} diverge do declarado {dominio!r}"
+        )
     # Se há link no texto, o domínio tem que estar declarado — pelo
     # sinal link-suspeito OU por URL/domínio escrito no próprio texto
     # (URL de marca no texto já cai em contem_pii; domínio ficcionalizado

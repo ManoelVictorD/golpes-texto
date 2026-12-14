@@ -60,3 +60,24 @@ def test_pipeline_reconstroi_metricas_identicas(tmp_path):
               encoding="utf-8") as fh:
         depois = json.load(fh)
     assert antes == depois
+
+
+# --- Auditoria 14/12 (bloco B): manifesto e CSV anti-fórmula ---
+def test_manifesto_hashes_conferem():
+    import hashlib
+    import json
+
+    manifesto = json.loads((RAIZ / "data/raw/manifest.json").read_text(encoding="utf-8"))
+    for caminho, info in manifesto["arquivos"].items():
+        real = hashlib.sha256((RAIZ / caminho).read_bytes()).hexdigest()
+        assert info["sha256"] == real, caminho
+        assert len(info["sha256"]) == 64, caminho
+
+
+def test_celula_csv_segura_neutraliza_formula():
+    from golpes_texto.export import celula_csv_segura
+
+    for valor in ("=2+5", "+2+5", "-2+5", "@SUM(A1)", "|calc", " =2+5"):
+        assert celula_csv_segura(valor) == "'" + valor
+    assert celula_csv_segura("texto normal") == "texto normal"
+    assert celula_csv_segura(42) == 42

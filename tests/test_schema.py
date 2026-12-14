@@ -125,3 +125,19 @@ def test_texto_com_url_marca_sem_dominio_declarado_rejeitado():
         validar_linha(linha_valida(
             texto="acesse correios.com.br e pague a taxa agora mesmo",
             sinais="urgencia", dominio=""))
+
+
+# --- Auditoria 14/12 (bloco B): domínio texto=declarado e ficcional ---
+def test_dominio_do_texto_diverge_do_declarado_rejeitado():
+    with pytest.raises(DadoInvalidoError):
+        validar_linha(linha_valida(
+            texto="Acesse outro-dominio.site e pague a taxa agora mesmo"))
+
+
+def test_dominio_sem_marcador_ficcional_rejeitado():
+    for dominio in ("loja123.com.br", "outro-dominio.site", "banco-seguro.com"):
+        with pytest.raises(DadoInvalidoError):
+            validar_linha(linha_valida(dominio=dominio))
+    # Padrões ficcionais aceitos: slug descritivo + TLD suspeito/reservado.
+    assert validar_linha(linha_valida(dominio="rastreio-correios-pagamento.site"))
+    assert validar_linha(linha_valida(dominio="qualquer.example"))
