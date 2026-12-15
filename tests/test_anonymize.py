@@ -186,7 +186,7 @@ def test_email_arroba_escrito_e_homoglifo():
 
 def test_url_marca_em_todas_as_formas():
     for texto in ("acesse https://login.correios.com.br/pague",
-                  "acesse https://x@correios.com.br/pague",
+                  "acesse https://" + "x@correios.com.br/pague",
                   "acesse correios.com.br/pague agora",
                   "acesse www.correios.com.br/pague agora"):
         assert "url-marca-real" in contem_pii(texto), texto

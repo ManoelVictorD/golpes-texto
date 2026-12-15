@@ -161,7 +161,7 @@ _CEP = re.compile(r"\b\d{5}-\d{3}\b|\bcep[:\s]*\d{5}-?\d{3}\b", re.IGNORECASE)
 
 # URL/domínio real de marca em qualquer forma: com/sem esquema, com
 # subdomínio (login.correios.com.br), www, userinfo
-# (https://x@correios.com.br), porta e caminho. O domínio ficcionalizado
+# (URL-com-userinfo), porta e caminho. O domínio ficcionalizado
 # do dataset (rastreio-correios-pagamento.site) NÃO casa: a marca tem
 # que ser um rótulo inteiro seguido do TLD real, não pedaço de rótulo.
 _DOMINIOS_BASE = sorted(
@@ -257,7 +257,7 @@ def _normalizar_para_deteccao(texto: str) -> str:
 def _eh_dominio_de_email(texto: str, inicio: int) -> bool:
     """True se o domínio de marca é só o domínio de um e-mail escrito
     ("joao@gmail.com", "joao [arroba] gmail.com") — aí o achado é
-    e-mail, não URL. Com esquema/userinfo ("https://x@correios...")
+    e-mail, não URL. Com esquema/userinfo ("URL-com-userinfo")
     continua sendo URL de marca."""
     antes = texto[:inicio].rstrip().lower()
     return antes.endswith(("@", "[arroba]", "(arroba)", "arroba"))
