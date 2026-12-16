@@ -3,6 +3,7 @@
 A marca de frescor é a data já registrada nos dados; o teto de idade
 obriga revisão/atualização em vez de exibir dado velho como atual.
 """
+
 import json
 from datetime import date
 from pathlib import Path
@@ -12,7 +13,9 @@ MAX_IDADE_DIAS = 365
 
 
 def test_frescor_dos_dados():
-    dados = json.loads((ROOT / "data/processed/metricas.json").read_text(encoding="utf-8"))
+    dados = json.loads(
+        (ROOT / "data/processed/metricas.json").read_text(encoding="utf-8")
+    )
     bruto = dados["periodo"]["fim"]
     gerado = date.fromisoformat(str(bruto)[:10])
     idade = (date.today() - gerado).days
