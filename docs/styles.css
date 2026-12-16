@@ -139,3 +139,10 @@ footer.rodape {
 }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Personalidade onda 3 (16/12/2026): mensagem suspeita — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#701a7522 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:18px}
+button,.botao{border-radius:18px}
+header{border-bottom:4px solid #701a75}
