@@ -22,7 +22,7 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
     aviso.setAttribute("role", "alert");
     aviso.textContent = "Erro ao carregar o dataset embutido — recarregue a página. Se persistir, o arquivo publicado está corrompido.";
     document.querySelector("main").prepend(aviso);
-    var carregandoErro = document.querySelector("[data-estado=\"carregando\"]");
+    var carregandoErro = document.querySelector?.("[data-estado=\"carregando\"]");
     if (carregandoErro) carregandoErro.remove();
     return;
   }
@@ -214,6 +214,6 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
     renderizar();
   });
   renderizar();
-  var carregando = document.querySelector("[data-estado=\"carregando\"]");
+  var carregando = document.querySelector?.("[data-estado=\"carregando\"]");
   if (carregando) carregando.remove();
 })();

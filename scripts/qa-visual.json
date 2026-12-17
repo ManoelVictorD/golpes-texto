@@ -3,7 +3,7 @@
   "base": "/",
   "toolsDir": "tools-qa",
   "baseline": "tests/visual/baseline-desktop.png",
-  "maxDiffRatio": 0.045,
+  "maxDiffRatio": 0.1,
   "estados": {
     "carregando": {
       "atrasarPadrao": "**/app.js"

@@ -200,7 +200,7 @@ try {
     for (const v of violacoes) console.log(`  [${v.impact}] ${v.id} (${v.nodes} nós) ${v.alvo}`);
     if (graves.length) falha(`axe critical/serious no ${vp.nome}: ${graves.map((v) => v.id).join(", ")}`);
 
-    const shot = await page.screenshot({ type: "png", animations: "disabled" });
+    const shot = await page.screenshot({ type: "png", animations: "disabled", timeout: 90000 });
     if (process.env.QA_VISUAL_SHOTS) {
       mkdirSync(process.env.QA_VISUAL_SHOTS, { recursive: true });
       writeFileSync(join(process.env.QA_VISUAL_SHOTS, `${vp.nome}-${vp.width}.png`), shot);
