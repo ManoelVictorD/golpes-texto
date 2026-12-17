@@ -15,7 +15,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
-    "nbconvert==7.17.2",
+    "nbconvert==7.18.0",
     "ipykernel==7.4.0",
     "pip-audit==2.10.1",
 ]
