@@ -105,9 +105,7 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
         raise DadoInvalidoError(f"{prefixo}id inválido: {ident!r}")
 
     if linha["tipo_golpe"] not in TIPOS_GOLPE:
-        raise DadoInvalidoError(
-            f"{prefixo}tipo_golpe inválido: {linha['tipo_golpe']!r}"
-        )
+        raise DadoInvalidoError(f"{prefixo}tipo_golpe inválido: {linha['tipo_golpe']!r}")
     if linha["canal"] not in CANAIS:
         raise DadoInvalidoError(f"{prefixo}canal inválido: {linha['canal']!r}")
     if linha["fonte"] not in FONTES_VALIDAS:
@@ -156,16 +154,17 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
         # "..", homoglifo (não-ASCII) e esquema/caminho — tudo isso
         # passava e fazia o domínio declarado divergir do real.
         rotulo = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
-        if (len(dominio) > 253
-                or not re.fullmatch(rf"{rotulo}(?:\.{rotulo})*\.[a-z]{{2,}}", dominio)):
+        if len(dominio) > 253 or not re.fullmatch(
+            rf"{rotulo}(?:\.{rotulo})*\.[a-z]{{2,}}", dominio
+        ):
             raise DadoInvalidoError(f"{prefixo}dominio malformado: {dominio!r}")
         # Domínio real de marca E qualquer subdomínio dele
         # (login.correios.com.br é infraestrutura real do mesmo jeito).
-        if any(dominio == base or dominio.endswith("." + base)
-               for base in {d.removeprefix("www.") for d in DOMINIOS_REAIS_PROIBIDOS}):
-            raise DadoInvalidoError(
-                f"{prefixo}dominio real de marca proibido: {dominio!r}"
-            )
+        if any(
+            dominio == base or dominio.endswith("." + base)
+            for base in {d.removeprefix("www.") for d in DOMINIOS_REAIS_PROIBIDOS}
+        ):
+            raise DadoInvalidoError(f"{prefixo}dominio real de marca proibido: {dominio!r}")
     # Domínio ficcionalizado por padrão permitido (auditoria 14/12):
     # TLD reservado (.example/.invalid/.test), TLD suspeito do padrão do
     # dataset (.site/.top/.xyz) com slug descritivo (2+ hífens), ou
@@ -180,7 +179,8 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
             tld in ("example", "invalid", "test", "local")
             or any(m in dominio for m in ("exemplo", "ficticio", "ficcional"))
             or (tld in ("site", "top", "xyz") and registravel.count("-") >= 2)
-            or registravel.count("-") >= 2 and tld in ("com", "online", "info", "click", "link")
+            or registravel.count("-") >= 2
+            and tld in ("com", "online", "info", "click", "link")
         )
         if not ficcional:
             raise DadoInvalidoError(
@@ -194,30 +194,30 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
             r"(?<![A-Za-z0-9-])(?:https?://(?:[^\s/@]+@)?)?"
             r"((?:[a-z0-9-]+\.)+(?:com\.br|com|site|top|xyz|net|org|info|online|example|invalid|test))"
             r"(?::\d{1,5})?(?:/[^\s]*)?",
-            texto, re.IGNORECASE,
+            texto,
+            re.IGNORECASE,
         )
     }
     # E-mail no texto já cai em contem_pii; aqui só domínio de link.
     dominios_no_texto = {d for d in dominios_no_texto if "@" not in d}
     if dominios_no_texto and dominios_no_texto != {dominio}:
         raise DadoInvalidoError(
-            f"{prefixo}dominio do texto {sorted(dominios_no_texto)} diverge do declarado {dominio!r}"
+            f"{prefixo}dominio do texto {sorted(dominios_no_texto)} "
+            f"diverge do declarado {dominio!r}"
         )
     # Se há link no texto, o domínio tem que estar declarado — pelo
     # sinal link-suspeito OU por URL/domínio escrito no próprio texto
     # (URL de marca no texto já cai em contem_pii; domínio ficcionalizado
     # escrito no texto sem declaração também é inconsistência).
     if not dominio and re.search(
-            r"https?://|www\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*"
-            r"\.(?:com\.br|com|site|top|xyz|net|org|info|online)\b",
-            texto, re.IGNORECASE):
-        raise DadoInvalidoError(
-            f"{prefixo}texto com URL/domínio sem dominio declarado"
-        )
+        r"https?://|www\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*"
+        r"\.(?:com\.br|com|site|top|xyz|net|org|info|online)\b",
+        texto,
+        re.IGNORECASE,
+    ):
+        raise DadoInvalidoError(f"{prefixo}texto com URL/domínio sem dominio declarado")
     if "link-suspeito" in lista_sinais and not dominio:
-        raise DadoInvalidoError(
-            f"{prefixo}sinal link-suspeito sem dominio declarado"
-        )
+        raise DadoInvalidoError(f"{prefixo}sinal link-suspeito sem dominio declarado")
 
     return {
         "id": ident,
@@ -233,8 +233,8 @@ def validar_linha(linha: dict, contexto: str = "") -> dict:
 
 def validar_dataset(linhas: list) -> list:
     """Valida todas as linhas; checa unicidade de id. Devolve normalizadas."""
-    validadas = [validar_linha(l, f"linha {i + 1}") for i, l in enumerate(linhas)]
-    ids = [l["id"] for l in validadas]
+    validadas = [validar_linha(linha, f"linha {i + 1}") for i, linha in enumerate(linhas)]
+    ids = [linha["id"] for linha in validadas]
     if len(ids) != len(set(ids)):
         duplicados = sorted({i for i in ids if ids.count(i) > 1})
         raise DadoInvalidoError(f"ids duplicados: {duplicados}")

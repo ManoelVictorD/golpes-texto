@@ -13,9 +13,7 @@ MAX_IDADE_DIAS = 365
 
 
 def test_frescor_dos_dados():
-    dados = json.loads(
-        (ROOT / "data/processed/metricas.json").read_text(encoding="utf-8")
-    )
+    dados = json.loads((ROOT / "data/processed/metricas.json").read_text(encoding="utf-8"))
     bruto = dados["periodo"]["fim"]
     gerado = date.fromisoformat(str(bruto)[:10])
     idade = (date.today() - gerado).days

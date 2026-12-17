@@ -1,0 +1,35 @@
+{
+  "dir": "docs",
+  "base": "/",
+  "toolsDir": "tools-qa",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/app.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "preencherRotulo": "Buscar palavra",
+          "valor": "xyzzy-inexistente"
+        },
+        {
+          "esperaTexto": "Nenhum exemplo encontrado"
+        }
+      ]
+    },
+    "erro": {
+      "rotaCorromper": {
+        "padrao": "**/",
+        "buscar": "{\"metricas\"",
+        "substituir": "{metricas"
+      },
+      "passos": [
+        {
+          "esperaTexto": "Erro ao carregar o dataset"
+        }
+      ]
+    }
+  }
+}

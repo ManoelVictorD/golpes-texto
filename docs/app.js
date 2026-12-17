@@ -14,7 +14,18 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
 (function () {
   "use strict";
   var dadosEl = document.getElementById("dados");
-  var D = JSON.parse(dadosEl.textContent);
+  var D;
+  try {
+    D = JSON.parse(dadosEl.textContent);
+  } catch (e) {
+    var aviso = document.createElement("p");
+    aviso.setAttribute("role", "alert");
+    aviso.textContent = "Erro ao carregar o dataset embutido — recarregue a página. Se persistir, o arquivo publicado está corrompido.";
+    document.querySelector("main").prepend(aviso);
+    var carregandoErro = document.querySelector("[data-estado=\"carregando\"]");
+    if (carregandoErro) carregandoErro.remove();
+    return;
+  }
   var metricas = D.metricas;
   var mensagens = D.mensagens;
 
@@ -180,6 +191,16 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
       if (m.dominio) artigo.appendChild(etiqueta("domínio: " + m.dominio, "azul"));
       lista.appendChild(artigo);
     });
+    if (visiveis === 0) {
+      var vazio = document.createElement("article");
+      vazio.className = "exemplo";
+      var forteVazio = document.createElement("strong");
+      texto(forteVazio, "Nenhum exemplo encontrado");
+      vazio.appendChild(forteVazio);
+      vazio.appendChild(document.createTextNode(
+        " — nenhum golpe do dataset combina com esses filtros. Limpe os filtros para ver todos."));
+      lista.appendChild(vazio);
+    }
     texto(contador, visiveis + " de " + mensagens.length + " mensagens");
   }
 
@@ -193,4 +214,6 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
     renderizar();
   });
   renderizar();
+  var carregando = document.querySelector("[data-estado=\"carregando\"]");
+  if (carregando) carregando.remove();
 })();

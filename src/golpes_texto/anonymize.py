@@ -26,23 +26,49 @@ except ImportError:  # import como módulo solto (fuzz/scripts)
     HOMOGLIFOS = {}
 
 # Marcadores permitidos no dataset (o único "dado pessoal" que aparece).
-MARCADORES_PERMITIDOS = ("[NOME]", "[NOME FICTICIO]", "[CPF]", "[TELEFONE]",
-                         "[BANCO]", "[LOJA]", "[EMPRESA]", "[SERVICO]",
-                         "[CORRETORA]", "[CHAVE]", "[NUMERO]",
-                         "[EMPRESA DE ENERGIA]")
+MARCADORES_PERMITIDOS = (
+    "[NOME]",
+    "[NOME FICTICIO]",
+    "[CPF]",
+    "[TELEFONE]",
+    "[BANCO]",
+    "[LOJA]",
+    "[EMPRESA]",
+    "[SERVICO]",
+    "[CORRETORA]",
+    "[CHAVE]",
+    "[NUMERO]",
+    "[EMPRESA DE ENERGIA]",
+)
 
 # Domínios reais de marcas — NUNCA podem aparecer no dataset. Os domínios
 # do dataset são ficcionalizados (preservam o padrão: TLD suspeito,
 # typosquatting) para que o dataset não difame nem replique infraestrutura
 # real de golpe.
-DOMINIOS_REAIS_PROIBIDOS = frozenset({
-    "correios.com.br", "www.correios.com.br", "correios.com",
-    "gov.br", "www.gov.br", "receita.fazenda.gov.br",
-    "caixa.gov.br", "bb.com.br", "bradesco.com.br", "itau.com.br",
-    "santander.com.br", "nubank.com.br", "inter.com.br",
-    "mercadolivre.com.br", "amazon.com.br", "shopee.com.br",
-    "whatsapp.com", "instagram.com", "facebook.com", "gmail.com",
-})
+DOMINIOS_REAIS_PROIBIDOS = frozenset(
+    {
+        "correios.com.br",
+        "www.correios.com.br",
+        "correios.com",
+        "gov.br",
+        "www.gov.br",
+        "receita.fazenda.gov.br",
+        "caixa.gov.br",
+        "bb.com.br",
+        "bradesco.com.br",
+        "itau.com.br",
+        "santander.com.br",
+        "nubank.com.br",
+        "inter.com.br",
+        "mercadolivre.com.br",
+        "amazon.com.br",
+        "shopee.com.br",
+        "whatsapp.com",
+        "instagram.com",
+        "facebook.com",
+        "gmail.com",
+    }
+)
 
 # CPF: grupos 3-3-3-2 com QUALQUER separador comum entre os grupos
 # (ponto, hífen, barra, underscore, espaço — "123-456-789-09",
@@ -125,6 +151,7 @@ def _achar_boleto(texto: str) -> bool:
         return True
     return any(_eh_boleto_agrupado(m.group(0)) for m in _BOLETO_GRUPOS.finditer(texto))
 
+
 # Agência/conta com palavra-chave: "Agência 1234 conta 56789-0",
 # "ag 1234-5 cc 123456", "conta corrente 12345-6". Exige a palavra-chave
 # para não casar qualquer número solto.
@@ -166,7 +193,8 @@ _CEP = re.compile(r"\b\d{5}-\d{3}\b|\bcep[:\s]*\d{5}-?\d{3}\b", re.IGNORECASE)
 # que ser um rótulo inteiro seguido do TLD real, não pedaço de rótulo.
 _DOMINIOS_BASE = sorted(
     {d.removeprefix("www.") for d in DOMINIOS_REAIS_PROIBIDOS},
-    key=len, reverse=True,
+    key=len,
+    reverse=True,
 )
 _URL_MARCA = re.compile(
     r"(?<![A-Za-z0-9-])(?:https?://(?:[^\s/@]+@)?)?"
@@ -191,16 +219,44 @@ _NOME_CAPITALIZADO = re.compile(
     r"\b(?P<saudacao>" + _SAUDACAO + r")\s+"
     r"(?P<nome>[A-ZÀ-ÖØ-Þ]" + _LETRA + r"+(?:['-]" + _LETRA + r"+)?)\b"
 )
-_NOME_MINUSCULO = re.compile(
-    r"\b(?P<saudacao>" + _SAUDACAO + r")\s+(?P<nome>" + _NOME + r")\s*,"
+_NOME_MINUSCULO = re.compile(r"\b(?P<saudacao>" + _SAUDACAO + r")\s+(?P<nome>" + _NOME + r")\s*,")
+_NAO_E_NOME = frozenset(
+    {
+        "cliente",
+        "clientes",
+        "pessoal",
+        "senhor",
+        "senhora",
+        "amigo",
+        "amiga",
+        "usuario",
+        "usuário",
+        "titular",
+        "beneficiario",
+        "beneficiário",
+        "contribuinte",
+        "voce",
+        "você",
+        "todos",
+        "todas",
+        "equipe",
+        "time",
+        "gente",
+        "aqui",
+        "sou",
+        "tudo",
+        "bem",
+        "sua",
+        "seu",
+        "minha",
+        "meu",
+        "nossa",
+        "nosso",
+        "da",
+        "do",
+        "de",
+    }
 )
-_NAO_E_NOME = frozenset({
-    "cliente", "clientes", "pessoal", "senhor", "senhora", "amigo",
-    "amiga", "usuario", "usuário", "titular", "beneficiario",
-    "beneficiário", "contribuinte", "voce", "você", "todos", "todas",
-    "equipe", "time", "gente", "aqui", "sou", "tudo", "bem", "sua",
-    "seu", "minha", "meu", "nossa", "nosso", "da", "do", "de",
-})
 
 
 def _achar_nome(texto: str):
@@ -326,6 +382,7 @@ def anonimizar_texto(texto: str) -> str:
     if not isinstance(texto, str):
         raise TypeError("anonimizar_texto espera string")
     saida = _normalizar_para_deteccao(texto)
+
     # Ordem importa: padrões mais específicos/longos primeiro, para um
     # pedaço de CNPJ/cartão/CEP não ser comido como telefone/CPF.
     def _trocar_url(m: re.Match) -> str:
@@ -353,19 +410,21 @@ def anonimizar_texto(texto: str) -> str:
     saida = _PLACA.sub("[PLACA]", saida)
     saida = _TELEFONE.sub("[TELEFONE]", saida)
     saida = _UUID.sub("[CHAVE]", saida)
+
     # Nome em contexto de conta/titular: mantém o contexto, troca o nome.
     def _trocar_contexto(m: re.Match) -> str:
         inicio, fim = m.span("nome")
-        return m.group(0)[: inicio - m.start()] + "[NOME]" + m.group(0)[fim - m.start():]
+        return m.group(0)[: inicio - m.start()] + "[NOME]" + m.group(0)[fim - m.start() :]
 
     saida = _NOME_CONTEXTO.sub(_trocar_contexto, saida)
     # Nome após saudação: mantém a saudação, troca só o nome.
     for padrao in (_NOME_CAPITALIZADO, _NOME_MINUSCULO):
+
         def _trocar(m: re.Match) -> str:
             if m.group("nome").lower() in _NAO_E_NOME:
                 return m.group(0)
             inicio, fim = m.span("nome")
-            return m.group(0)[: inicio - m.start()] + "[NOME]" + m.group(0)[fim - m.start():]
+            return m.group(0)[: inicio - m.start()] + "[NOME]" + m.group(0)[fim - m.start() :]
 
         saida = padrao.sub(_trocar, saida)
     return saida

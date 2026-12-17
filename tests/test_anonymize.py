@@ -71,40 +71,45 @@ def test_cpf_fullwidth_detectado():
 def test_anonimizar_redige_novos_tipos():
     saida = anonimizar_texto(
         "CNPJ 11222333000181, tel 5511999999999, CPF 123 456 789 09, "
-        "RG 12.345.678-9, cartão 4111111111111111")
+        "RG 12.345.678-9, cartão 4111111111111111"
+    )
     assert contem_pii(saida) == []
     assert "[CNPJ]" in saida and "[TELEFONE]" in saida
     assert "[CPF]" in saida and "[RG]" in saida and "[CARTAO]" in saida
 
 
 def test_url_marca_real_detectada():
-    assert "url-marca-real" in contem_pii(
-        "acesse https://www.correios.com.br/rastreio")
+    assert "url-marca-real" in contem_pii("acesse https://www.correios.com.br/rastreio")
 
 
 def test_marcadores_passam_limpos():
-    texto = ("Olá [NOME], aqui é do [BANCO]. Confirme o [CPF] e ligue "
-             "para [TELEFONE]. Processo do [SERVICO].")
+    texto = (
+        "Olá [NOME], aqui é do [BANCO]. Confirme o [CPF] e ligue "
+        "para [TELEFONE]. Processo do [SERVICO]."
+    )
     assert contem_pii(texto) == []
 
 
 def test_anonimizar_texto_substitui_pii():
     saida = anonimizar_texto(
-        "CPF 123.456.789-09, telefone (11) 98765-4321, "
-        "email a@b.com, CNPJ 12.345.678/0001-90")
+        "CPF 123.456.789-09, telefone (11) 98765-4321, email a@b.com, CNPJ 12.345.678/0001-90"
+    )
     assert contem_pii(saida) == []
     assert "[CPF]" in saida and "[TELEFONE]" in saida
 
 
 def test_anonimizar_texto_rejeita_nao_string():
     import pytest
+
     with pytest.raises(TypeError):
         anonimizar_texto(123)
 
 
 def test_nenhum_pii_no_dataset_bruto_nem_processado():
-    for caminho in (RAIZ / "data" / "raw" / "mensagens_golpe.csv",
-                    RAIZ / "data" / "processed" / "mensagens_golpe.csv"):
+    for caminho in (
+        RAIZ / "data" / "raw" / "mensagens_golpe.csv",
+        RAIZ / "data" / "processed" / "mensagens_golpe.csv",
+    ):
         with open(caminho, newline="", encoding="utf-8") as fh:
             for i, linha in enumerate(csv.DictReader(fh), 1):
                 achados = contem_pii(linha["texto"])
@@ -115,12 +120,15 @@ def test_nenhum_pii_no_dataset_bruto_nem_processado():
 
 # --- Auditoria 12/12 (frente 3, grupo B): regressões de ofuscação ---
 
+
 def test_nome_acentuado_minusculo_e_saudacoes():
-    for texto in ("Olá João, sua conta será bloqueada",
-                  "Olá José, sua conta será bloqueada",
-                  "Olá carlos, sua conta será bloqueada",
-                  "Oi Carlos, sua conta será bloqueada",
-                  "Prezado(a) Carlos, sua conta será bloqueada"):
+    for texto in (
+        "Olá João, sua conta será bloqueada",
+        "Olá José, sua conta será bloqueada",
+        "Olá carlos, sua conta será bloqueada",
+        "Oi Carlos, sua conta será bloqueada",
+        "Prezado(a) Carlos, sua conta será bloqueada",
+    ):
         assert "nome-proprio-suspeito" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
@@ -140,30 +148,35 @@ def test_saudacao_sem_nome_nao_e_pii():
 
 
 def test_cpf_com_separadores_alternativos_e_invisiveis():
-    for texto in ("cpf 123-456-789-09 aqui", "cpf 123/456/789/09 aqui",
-                  "cpf 123_456_789_09 aqui", "cpf 1\u200b23.456.789-09 aqui",
-                  "cpf 123\u200e456\u200e789\u200e09 aqui"):
+    for texto in (
+        "cpf 123-456-789-09 aqui",
+        "cpf 123/456/789/09 aqui",
+        "cpf 123_456_789_09 aqui",
+        "cpf 1\u200b23.456.789-09 aqui",
+        "cpf 123\u200e456\u200e789\u200e09 aqui",
+    ):
         assert "cpf" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
 
 def test_telefone_com_espacos_e_pontos():
-    for texto in ("ligue +55 11 99999 9999 agora", "ligue 11.99999.9999 agora",
-                  "ligue 11 99999 9999 agora"):
+    for texto in (
+        "ligue +55 11 99999 9999 agora",
+        "ligue 11.99999.9999 agora",
+        "ligue 11 99999 9999 agora",
+    ):
         assert "telefone" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
 
 def test_cartao_amex_e_com_pontos():
-    for texto in ("cartao 3782 822463 10005 bloqueado",
-                  "cartao 4111.1111.1111.1111 bloqueado"):
+    for texto in ("cartao 3782 822463 10005 bloqueado", "cartao 4111.1111.1111.1111 bloqueado"):
         assert "cartao" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
 
 def test_cnpj_alfanumerico_2026():
-    for texto in ("empresa 12.ABC.345/01DE-35 cobrou",
-                  "empresa 12ABC34501DE35 cobrou"):
+    for texto in ("empresa 12.ABC.345/01DE-35 cobrou", "empresa 12ABC34501DE35 cobrou"):
         assert "cnpj" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
@@ -172,28 +185,30 @@ def test_rg_com_espacos_placa_e_cep():
     assert "rg" in contem_pii("rg 12 345 678 9 bloqueado")
     assert "placa" in contem_pii("veiculo placa ABC1D23 foi multado")
     assert "cep" in contem_pii("endereco cep 01310-100 sao paulo")
-    for texto in ("rg 12 345 678 9 bloqueado", "placa ABC1D23 multado",
-                  "cep 01310-100 sao paulo"):
+    for texto in ("rg 12 345 678 9 bloqueado", "placa ABC1D23 multado", "cep 01310-100 sao paulo"):
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
 
 def test_email_arroba_escrito_e_homoglifo():
-    for texto in ("escreva para joao.silva [arroba] gmail.com agora",
-                  "escreva para joao@gm\u0430il.com agora"):
+    for texto in (
+        "escreva para joao.silva [arroba] gmail.com agora",
+        "escreva para joao@gm\u0430il.com agora",
+    ):
         assert "email" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
 
 
 def test_url_marca_em_todas_as_formas():
-    for texto in ("acesse https://login.correios.com.br/pague",
-                  "acesse https://" + "x@correios.com.br/pague",
-                  "acesse correios.com.br/pague agora",
-                  "acesse www.correios.com.br/pague agora"):
+    for texto in (
+        "acesse https://login.correios.com.br/pague",
+        "acesse https://" + "x@correios.com.br/pague",
+        "acesse correios.com.br/pague agora",
+        "acesse www.correios.com.br/pague agora",
+    ):
         assert "url-marca-real" in contem_pii(texto), texto
         assert contem_pii(anonimizar_texto(texto)) == [], texto
     # Domínio ficcionalizado com a marca dentro do rótulo não é URL real.
-    assert "url-marca-real" not in contem_pii(
-        "acesse rastreio-correios-pagamento.site agora")
+    assert "url-marca-real" not in contem_pii("acesse rastreio-correios-pagamento.site agora")
 
 
 def test_anonimizar_remove_nome_e_url_marca():

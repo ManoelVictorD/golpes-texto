@@ -35,18 +35,19 @@ def exportar_dataset(linhas: list) -> dict:
     """Monta o documento JSON de exportação a partir das linhas validadas."""
     mensagens = []
     for linha in linhas:
-        mensagens.append({
-            "id": linha["id"],
-            "tipo_golpe": linha["tipo_golpe"],
-            "canal": linha["canal"],
-            "data": linha["data"],
-            "texto": linha["texto"],
-            "sinais": list(linha["sinais"]),
-            "dominio": linha["dominio"] or None,
-            "fonte": linha["fonte"],
-        })
-    return {"versao": VERSAO_EXPORT, "total": len(mensagens),
-            "mensagens": mensagens}
+        mensagens.append(
+            {
+                "id": linha["id"],
+                "tipo_golpe": linha["tipo_golpe"],
+                "canal": linha["canal"],
+                "data": linha["data"],
+                "texto": linha["texto"],
+                "sinais": list(linha["sinais"]),
+                "dominio": linha["dominio"] or None,
+                "fonte": linha["fonte"],
+            }
+        )
+    return {"versao": VERSAO_EXPORT, "total": len(mensagens), "mensagens": mensagens}
 
 
 def escrever_json(documento: dict, caminho: str) -> None:
