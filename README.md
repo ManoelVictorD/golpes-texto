@@ -4,6 +4,10 @@
 >
 > **O que este projeto faz:** um dataset anonimizado de **120 mensagens de golpe brasileiras (2026)**, em 10 tipos e 3 canais, + um notebook Jupyter reproduzível + um dashboard explorável — todos calculados a partir das mesmas funções, com os mesmos números.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-desktop.png)
+
 ## O resultado em 1 minuto
 
 | Pergunta | Resposta (dataset, 2026) |
