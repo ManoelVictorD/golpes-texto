@@ -1,0 +1,54 @@
+# Pages: deploy da demo estatica (docs/) no GitHub Pages.
+#
+# O site precisa existir via API antes do primeiro deploy (POST
+# /repos/{owner}/{repo}/pages com build_type workflow). Sem este
+# workflow, o Pages em modo legacy (branch) ficou errored/building
+# preso na auditoria de 2026-12-18. Actions fixadas por SHA (A17);
+# checkout com persist-credentials: false (A34).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Build e deploy em jobs separados (padrao oficial do GitHub Pages).
+  build:
+    name: Build da demo no Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Upload do artefato
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: docs
+          include-hidden-files: true # .well-known/security.txt + .nojekyll
+  deploy:
+    name: Deploy da demo no Pages
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Deploy no Pages
+        id: deploy
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
