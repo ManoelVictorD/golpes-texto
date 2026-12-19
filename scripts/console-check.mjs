@@ -72,12 +72,12 @@ try {
     returnByValue: true,
   });
   const state = probe.result?.result?.value || "";
-  // Sem log-injection (alerta CodeQL js/log-injection): valor vindo da
-  // página nunca quebra a linha do log; quebras viram espaço na origem.
-  const semQuebra = (v) => String(v).replace(/[\r\n\u2028\u2029]+/g, " ");
-  console.log(`console-check: ${semQuebra(state)}`);
+  // Sem log-injection (alertas CodeQL js/log-injection #1 e #2): valor
+  // vindo da página só entra no log escapado via JSON.stringify, que
+  // neutraliza quebras de linha e caracteres de controle na origem.
+  console.log(`console-check: ${JSON.stringify(state)}`);
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
-  for (const m of msgs) console.log(`  ${semQuebra(m.slice(0, 300))}`);
+  for (const m of msgs) console.log(`  ${JSON.stringify(m.slice(0, 300))}`);
   ws.close();
   if (!state.startsWith(url) || msgs.length > 0) process.exit(1);
 } finally {
