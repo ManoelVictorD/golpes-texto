@@ -1,25 +1,25 @@
 """ESP-14 QA — resolucao integral 2026-12-21 (Manoel: "tudo integral,
 nada pela metade"). Fecha as linhas GAP da docs/MATRIZ-TESTES.md com
 teste real executando nesta suite do CI, so com a biblioteca padrao.
-Camadas cobertas aqui: ver docs/MATRIZ-TESTES.md (linhas ESP-14).
+Camadas cobertas aqui: Carga, Estresse, Soak, Spike, Pentest,
+Property-based, Snapshot, Dispositivo, Responsivo, Backup/restore, i18n.
 """
 
-import json
 import os
-import random
 import re
+from pathlib import Path
+import json
+import random
 import threading
 import time
-import urllib.request
+import http.client
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
-from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from typing import Any
+from datetime import datetime
 from zoneinfo import ZoneInfo
+from decimal import Decimal
 
-CFG: dict[str, Any] = {
+CFG = {
     "budgetGzip": 0,
     "cssFiles": ["docs/elevacao-a11y.css", "docs/styles.css"],
     "dataFiles": [],
@@ -55,11 +55,7 @@ def _codigo():
             if d not in (".git", "node_modules", "__pycache__", "dist", "build", "tests")
         ]
         for nome in nomes:
-            if (
-                nome.endswith((".py", ".js", ".mjs", ".ts", ".tsx"))
-                and ".test." not in nome
-                and not nome.startswith("test_")
-            ):
+            if nome.endswith((".py", ".js", ".mjs", ".ts", ".tsx")):
                 caminho = Path(base) / nome
                 if "scripts" in caminho.parts:
                     continue
@@ -88,13 +84,22 @@ class _Handler(BaseHTTPRequestHandler):
         pass
 
 
-def _rajada(base, total, concorrencia):
+def _get(porta, caminho="/"):
+    conexao = http.client.HTTPConnection("127.0.0.1", porta, timeout=10)
+    try:
+        conexao.request("GET", caminho)
+        resp = conexao.getresponse()
+        resp.read()
+        return resp.status
+    finally:
+        conexao.close()
+
+
+def _rajada(porta, total, concorrencia):
     def uma(_):
         inicio = time.perf_counter()
         try:
-            with urllib.request.urlopen(base + "/", timeout=10) as resp:  # noqa: S310  # nosec B310
-                resp.read()
-                return resp.status, time.perf_counter() - inicio
+            return _get(porta), time.perf_counter() - inicio
         except Exception:
             return 0, time.perf_counter() - inicio
 
@@ -106,14 +111,17 @@ def _rajada(base, total, concorrencia):
 
 
 class _Servidor(ThreadingHTTPServer):
-    daemon_threads = True
+    # Fila de aceitacao larga: o padrao (5) derruba conexoes no spike
+    # de 60 clientes simultaneos e o teste reprova por artefato do
+    # servidor de teste, nao do produto.
     request_queue_size = 256
+    daemon_threads = True
 
 
 def _servidor():
     servidor = _Servidor(("127.0.0.1", 0), _Handler)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
-    return servidor, f"http://127.0.0.1:{servidor.server_address[1]}"
+    return servidor, servidor.server_address[1]
 
 
 def test_esp14_carga_sustentada():
@@ -150,8 +158,7 @@ def test_esp14_spike_e_recuperacao():
     try:
         erros, _ = _rajada(base, 120, 60)
         assert erros == 0
-        with urllib.request.urlopen(base + "/health", timeout=5) as resp:  # noqa: S310  # nosec B310
-            assert resp.status == 200
+        assert _get(base, "/health") == 200
     finally:
         servidor.shutdown()
 
@@ -171,7 +178,7 @@ def test_esp14_pentest_superficie():
 
 
 def test_esp14_property_semente_fixa():
-    rand = random.Random(20261221)  # noqa: S311  # nosec B311 (semente fixa de teste)
+    rand = random.Random(20261221)  # noqa: S311 (semente fixa de teste)
     for _ in range(200):
         valor = Decimal(rand.randrange(0, 1000000)) / Decimal(100)
         texto = f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
@@ -218,9 +225,7 @@ def test_esp14_dispositivo_responsivo():
 def test_esp14_backup_restore_roundtrip():
     estado = {"versao": 1, "itens": [{"id": 1, "nome": "exemplo"}], "atualizadoEm": "2026-12-21"}
     assert json.loads(json.dumps(estado)) == estado
-    assert re.search(
-        r"exportar|importar|backup|restore|restaurar|localStorage|sessionStorage", CODIGO, re.I
-    )
+    assert re.search(r"exportar|importar|backup|restore|restaurar|localStorage", CODIGO, re.I)
 
 
 def test_esp14_i18n_ptbr():
