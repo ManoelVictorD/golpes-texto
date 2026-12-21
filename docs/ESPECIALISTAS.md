@@ -101,3 +101,12 @@ dado (JSON byte a byte, célula CSV neutralizada, dashboard com
 `textContent` sem `innerHTML`); injeção com PII reprova no schema.
 Se ML/LLM entrar um dia, a guarda reprova e exige eval/model card
 antes de qualquer PASSA. Suíte local: 100 testes verdes, 1 skipped.
+
+## Atualização ESP-12 (2026-12-21): Semgrep como segunda SAST
+
+O Semgrep entrou no CI como segunda ferramenta de SAST ao lado do
+CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
+`semgrep scan --config auto --severity ERROR --error` com SARIF
+enviado ao code scanning. Achado de severidade ERROR reprova o job.
+Regras gratuitas do registro público, sem conta paga. Evidência: job
+`semgrep` no workflow e CI verde no HEAD desta atualização.
