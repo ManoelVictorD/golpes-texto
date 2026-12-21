@@ -144,13 +144,25 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 header{border-bottom:4px double #9e2b25}
 
 /* Estado carregando (boot): skeleton com a identidade do projeto,
-   visível enquanto o JavaScript carrega — sem tela branca, sem salto
-   de layout. Some quando o app monta. */
+   visível enquanto o JavaScript carrega — fora do fluxo (fixed), a
+   remoção não desloca as seções (CLS 21/12/2026). Some quando monta. */
+html { scrollbar-gutter: stable; }
 .estado-carregando {
-  margin: 1rem auto; border-radius: 14px; display: grid; place-items: center;
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+  width: min(360px, calc(100vw - 2rem));
+  margin: 0; border-radius: 14px; display: grid; place-items: center;
   background: #fffdf7; color: #262019; font-family: system-ui, sans-serif;
-  padding: 2rem 1rem; box-sizing: border-box;
+  padding: 1.25rem 1rem; box-sizing: border-box;
+  border: 1px solid var(--linha); box-shadow: 0 8px 28px rgba(38, 32, 25, .18);
 }
+/* Reservas de altura do estado inicial (CLS 21/12/2026, AUD-04): os
+   contêineres preenchidos pelo app.js já nascem com a altura final. */
+#nuvem { min-height: 6.5rem; }
+#timeline { aspect-ratio: 960 / 220; }
+#timeline svg { width: 100%; height: auto; }
+#sinais { min-height: 18.75rem; }
+@media (max-width: 900px) { #nuvem { min-height: 8.75rem; } }
+@media (max-width: 560px) { #nuvem { min-height: 15.5rem; } }
 .estado-carregando .cartao {
   width: min(26rem, 100%); text-align: center;
 }

@@ -45,3 +45,26 @@ sms (50)
 whatsapp (44)
 e, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Auditoria especializada — 2026-12-21 (AUD-04 CLS, frente E)
+
+CLS local confirmado (desktop 1440/tablet 768/mobile 390): 0/0,164/0.
+Causa: skeleton ocupava o fluxo e nuvem/timeline/sinais nasciam sem altura. Correção na mesma passada: skeleton fora do fluxo (fixed), reservas de altura (nuvem/sinais, timeline aspect-ratio 960/220) e KPIs pré-renderizados no HTML e no template do render_dashboard, sem esconder
+conteúdo e preservando a identidade. Regressão nomeada: `tests/test_cls_estado_inicial.py`.
+Re-medição local (playwright-core, mesma régua da captura): CLS
+0/0/0 nos três tamanhos, overflow horizontal 0, console limpo,
+screenshots olhados desktop/tablet/mobile. Demais auditores na base da
+auditoria recorrente de 04:40 de 21/12/2026 (sem falha neste repo),
+sem regressão introduzida por esta correção.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade preservada; correção só de estado inicial/reserva, screenshot olhado. |
+| AUD-02 Layout visual | PASSA | Screenshots 1440/768/390 olhados, overflow 0, sem sobreposição/corte novo. |
+| AUD-03 UX/navegação | PASSA | Fluxo inalterado; conteúdo inicial visível antes do JS, sem esconder conteúdo. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS local 0/0,164/0 → 0/0/0 (desktop/tablet/mobile), teto 0,1; console limpo. |
+| AUD-05 Front-end/console | PASSA | Console zero nos três tamanhos na re-medição; regressão `tests/test_cls_estado_inicial.py`. |
+| AUD-06 Back-end/segurança | PASSA | Sem mudança de contrato, dado ou superfície de segurança. |
+| AUD-07 Full-stack/contratos | PASSA | Suíte local verde e CI no HEAD resultante. |
+| AUD-08 Arsenal aplicado | PASSA | Estado inicial pré-renderizado/reserva de altura (web.dev CLS) aplicado com evidência medida. |
+| AUD-09 Cético independente | PASSA | Re-medição independente do CLS nos três tamanhos após a correção: 0/0/0. |

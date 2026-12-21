@@ -35,17 +35,18 @@ TEMPLATE = """<!DOCTYPE html>
   <span class="selo">Evidência · Dataset aberto · 2026</span>
   <h1>golpes-texto — Laboratório de Evidências Textuais</h1>
   <p>Os padrões linguísticos das mensagens de golpe brasileiras, catalogados em dataset aberto e anonimizado — para que qualquer pessoa possa conferir, reproduzir e usar para se proteger.</p>
-  <p class="meta">Dataset: <span id="kpi-periodo">—</span> · <span id="kpi-total-fonte">120</span> mensagens reconstruídas de padrões denunciados publicamente · Nenhum dado pessoal real</p>
+  <p class="meta">Dataset: <span id="kpi-periodo">__KPI_PERIODO__</span> · <span id="kpi-total-fonte">120</span> mensagens reconstruídas de padrões denunciados publicamente · Nenhum dado pessoal real</p>
 </header>
 <main>
+    <div class="estado-carregando" data-estado="carregando" role="status" aria-busy="true" aria-label="Carregando o laboratório de evidências…"><div class="cartao"><div class="anel" aria-hidden="true"></div><p>Carregando o laboratório de evidências…</p><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div><div class="barra" aria-hidden="true"></div></div></div>
   <section aria-labelledby="t-kpis">
     <h2 id="t-kpis">O retrato em números</h2>
     <div class="kpis">
-      <div class="kpi"><div class="numero" id="kpi-total">—</div><div class="rotulo">mensagens catalogadas</div></div>
-      <div class="kpi azul"><div class="numero" id="kpi-tipos">—</div><div class="rotulo">tipos de golpe</div></div>
-      <div class="kpi"><div class="numero" id="kpi-urgencia">—</div><div class="rotulo">usam urgência (“hoje”, “agora”, “última chance”)</div></div>
-      <div class="kpi azul"><div class="numero" id="kpi-link">—</div><div class="rotulo">trazem link suspeito</div></div>
-      <div class="kpi verde"><div class="numero" id="kpi-pagamento">—</div><div class="rotulo">pedem pagamento</div></div>
+      <div class="kpi"><div class="numero" id="kpi-total">__KPI_TOTAL__</div><div class="rotulo">mensagens catalogadas</div></div>
+      <div class="kpi azul"><div class="numero" id="kpi-tipos">__KPI_TIPOS__</div><div class="rotulo">tipos de golpe</div></div>
+      <div class="kpi"><div class="numero" id="kpi-urgencia">__KPI_URGENCIA__</div><div class="rotulo">usam urgência (“hoje”, “agora”, “última chance”)</div></div>
+      <div class="kpi azul"><div class="numero" id="kpi-link">__KPI_LINK__</div><div class="rotulo">trazem link suspeito</div></div>
+      <div class="kpi verde"><div class="numero" id="kpi-pagamento">__KPI_PAGAMENTO__</div><div class="rotulo">pedem pagamento</div></div>
     </div>
   </section>
   <section aria-labelledby="t-nuvem">
@@ -113,14 +114,29 @@ def main() -> int:
     # O JSON vai dentro de <script type="application/json">: escapar o
     # fechamento de script e o < inicial para o parser não confundir.
     dados_json = dados_json.replace("</", "<\\/")
+
     # <script type="application/json"> é elemento de texto cru: o HTML não
     # decodifica entidades ali — por isso NÃO se usa html.escape (que
     # corromperia o JSON); basta neutralizar o fechamento "</script>".
-    pagina = TEMPLATE.replace("__DADOS_JSON__", dados_json)
+    # KPIs pré-renderizados no HTML (CLS 21/12/2026): o estado inicial já
+    # nasce com os números reais; o app.js só confirma os mesmos valores.
+    def pct(valor: float) -> str:
+        return f"{valor:.1f}".replace(".", ",") + "%"
+
+    pagina = (
+        TEMPLATE.replace("__DADOS_JSON__", dados_json)
+        .replace(
+            "__KPI_PERIODO__", f"{metricas['periodo']['inicio']} a {metricas['periodo']['fim']}"
+        )
+        .replace("__KPI_TOTAL__", str(metricas["total_mensagens"]))
+        .replace("__KPI_TIPOS__", str(metricas["tipos_golpe"]))
+        .replace("__KPI_URGENCIA__", pct(metricas["taxas"]["com_urgencia_percentual"]))
+        .replace("__KPI_LINK__", pct(metricas["taxas"]["com_link_percentual"]))
+        .replace("__KPI_PAGAMENTO__", pct(metricas["taxas"]["pede_pagamento_percentual"]))
+    )
     saida = DOCS_DIR / "index.html"
     saida.write_text(pagina, encoding="utf-8")
-    print(f"dashboard gerado: {saida} "
-          f"({metricas['total_mensagens']} mensagens embutidas)")
+    print(f"dashboard gerado: {saida} ({metricas['total_mensagens']} mensagens embutidas)")
     return 0
 
 
