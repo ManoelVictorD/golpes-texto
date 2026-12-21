@@ -85,3 +85,22 @@ eval/model card.
 |---|---|---|
 | ESP-21 Dados/ML/IA | N/A — superfície inexistente (2026-12-21) | guarda executável acima, no HEAD `2862eda` |
 | AUD-09 Cético | PASSA | PASSA/N/A simultâneos removidos; nenhum PASSA sem superfície |
+
+## Re-verificação cética 2026-12-21 (auditoria quíntupla, frente B): AUD-09
+
+Base verificada: HEAD f395cfa7a693. Tentativas de refutação
+executadas por auditor independente do construtor: suíte completa
+rodada localmente (96 testes verdes, 1 pulado justificado por
+superfície de API inexistente em `tests/test_a132_qualidade.py:203`,
+reprodutibilidade de notebook fora por dependência local ausente e
+coberta no CI); busca de veredito contraditório PASSA e N/A na mesma
+linha (só resta a narrativa histórica da correção ESP-21); busca de
+segredo embutido na árvore (nenhum padrão encontrado); texto do golpe
+conferido como dado, inserido por textContent com zero innerHTML em
+`docs/app.js`; PII, fórmula de planilha e log injection exercitados
+pelos testes de schema, exportação e regressão nomeada, todos verdes.
+Nenhuma refutação prosperou nesta passada.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-09 Cético independente | PASSA | segunda verificação cética com refutação tentada e registrada em 2026-12-21 sobre o HEAD f395cfa7a693: 96 testes verdes conferidos, veredito contraditório e segredo embutido procurados e não encontrados, evidência nesta seção |
