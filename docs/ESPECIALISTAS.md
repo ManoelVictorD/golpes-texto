@@ -33,7 +33,7 @@ Identidade: laboratório de evidências: papel, tinta, carimbo vermelho, ardósi
 | ESP-18 | Documentação/DX | **PASSA** | README executável + DESIGN.md + MATRIZ-TESTES | onboarding reproduzível, decisões registradas | docs/ do repo |
 | ESP-19 | Release/supply chain | **PASSA** | SBOM, pinning, proveniência, rollback (conhecimento §3) | lockfile íntegro, dependências pinadas/auditadas | sbom + dependency-review + lockfile no CI |
 | ESP-20 | Observabilidade/incidente | **PASSA** | runbook + uptime + console-zero (conhecimento §observabilidade) | falha visível, nunca silenciosa; INCIDENT-RESPONSE quando aplicável | uptime/console-check no CI |
-| ESP-21 | Dados/ML/IA | **PASSA** | eval/drift/prompt injection (conhecimento §2) | superfície ML/IA presente e avaliada | N/A |
+| ESP-21 | Dados/ML/IA | **N/A — superfície inexistente** | decisão 2026-12-21: sem modelo/LLM em runtime (pipeline determinístico só stdlib); texto do golpe é dado, nunca instrução | guarda executável reprova se ML/LLM entrar sem eval/model card | tests/test_esp21_superficie_ia.py |
 
 Cadeia referência → decisão → evidência (resumo): referências do
 arsenal/conhecimento citadas por departamento acima → decisões de
@@ -83,3 +83,21 @@ desativado e falha a corrigir na mesma passada, nunca estado aceito.
 
 Adendo ONDA G3 (mesma passada): alertas novos js/log-injection no
 console-check; valor da pagina so entra no log via JSON.stringify.
+
+## Adendo varredura semanal 2026-12-21 — ESP-21 decisão
+
+A linha ESP-21 declarava PASSA e N/A na mesma linha, sem evidência de
+eval/injeção: contradição corrigida nesta passada. HEAD remoto relido
+antes da edição: `2862eda6666abdf3271b5b23799b85b390958ed2`, snapshot
+sincronizado. Decisão: **ESP-21 N/A por superfície inexistente** — não
+há modelo, LLM nem dependência de ML em runtime; o pipeline é
+determinístico e só usa stdlib. O dataset pode alimentar detector a
+jusante (uso pretendido no DATA-CARD), mas quem treina/avalia modelo é
+o consumidor; aqui a obrigação é o texto do golpe nunca virar
+instrução. Prova executável em `tests/test_esp21_superficie_ia.py`
+(3 testes verdes): nenhum import fora da stdlib e nenhuma dependência
+de runtime; payloads de prompt-injection/fórmula/XSS atravessam como
+dado (JSON byte a byte, célula CSV neutralizada, dashboard com
+`textContent` sem `innerHTML`); injeção com PII reprova no schema.
+Se ML/LLM entrar um dia, a guarda reprova e exige eval/model card
+antes de qualquer PASSA. Suíte local: 100 testes verdes, 1 skipped.

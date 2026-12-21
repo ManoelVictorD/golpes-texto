@@ -68,3 +68,20 @@ sem regressão introduzida por esta correção.
 | AUD-07 Full-stack/contratos | PASSA | Suíte local verde e CI no HEAD resultante. |
 | AUD-08 Arsenal aplicado | PASSA | Estado inicial pré-renderizado/reserva de altura (web.dev CLS) aplicado com evidência medida. |
 | AUD-09 Cético independente | PASSA | Re-medição independente do CLS nos três tamanhos após a correção: 0/0/0. |
+
+## Varredura semanal 2026-12-21 — ESP-21 contradição resolvida
+
+Veredito ESP-21 declarava PASSA e N/A na mesma linha, sem evidência.
+HEAD remoto relido: `2862eda6666abdf3271b5b23799b85b390958ed2`.
+Decisão provada por execução (`tests/test_esp21_superficie_ia.py`):
+sem superfície ML/IA em runtime (só stdlib, zero dependência de
+runtime), ESP-21 é N/A justificado e consistente; o risco vizinho
+(prompt-injection/fórmula/XSS a partir do texto do golpe) está
+exercitado: texto é dado em JSON/CSV/navegador e PII reprova no
+schema. Guarda reprova automaticamente se ML/LLM entrar sem
+eval/model card.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| ESP-21 Dados/ML/IA | N/A — superfície inexistente (2026-12-21) | guarda executável acima, no HEAD `2862eda` |
+| AUD-09 Cético | PASSA | PASSA/N/A simultâneos removidos; nenhum PASSA sem superfície |
