@@ -1,13 +1,13 @@
 // console-check.mjs — A39: console do navegador totalmente silencioso.
 // Abre o site (servido localmente) no Chrome/Chromium headless via CDP
-// (sem dependências: WebSocket nativo do Node 24), captura TODAS as
+// (sem dependências: CDP por pipe, sem rede), captura TODAS as
 // mensagens do console (console API, exceções não tratadas e entradas
 // do Log do navegador) no carregamento e FALHA (exit 1) se houver
 // qualquer mensagem. Exit 0 só com 0 mensagens e página carregada.
 // Uso: node scripts/console-check.mjs [url]
 // Binário: CHROME_PATH ou google-chrome/chromium do ambiente.
 import { spawn, execSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -29,32 +29,42 @@ function findChrome() {
 const perfil = mkdtempSync(join(tmpdir(), "console-check-"));
 const proc = spawn(findChrome(), [
   "--headless=new", "--no-sandbox", "--disable-gpu",
-  "--remote-debugging-port=0", `--user-data-dir=${perfil}`, "about:blank",
-], { stdio: "ignore" });
+  "--remote-debugging-pipe", `--user-data-dir=${perfil}`, "about:blank",
+], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
 
 try {
-  // Sem requisicao HTTP ao CDP (alerta Semgrep react-insecure-request):
-  // o Chrome grava porta e caminho do WebSocket em DevToolsActivePort
-  // dentro do perfil temporario; a conexao e direta no WebSocket
-  // loopback do navegador lancado por este script.
-  let wsUrl = null;
-  for (let i = 0; i < 150 && !wsUrl; i += 1) {
-    try {
-      const [porta, caminho] = readFileSync(join(perfil, "DevToolsActivePort"), "utf8").trim().split("\n");
-      if (porta && caminho) wsUrl = `ws://127.0.0.1:${porta.trim()}${caminho.trim()}`;
-    } catch { /* aguardando o navegador subir */ }
-    if (!wsUrl) await sleep(200);
-  }
-  if (!wsUrl) throw new Error("CDP não respondeu");
-
+  // CDP por pipe (--remote-debugging-pipe), sem rede e sem arquivo:
+  // o Chrome lancado por este script fala JSON delimitado por NUL nos
+  // descritores 3 (entrada do navegador) e 4 (saida do navegador).
+  // Nenhum dado lido de arquivo vira destino de rede (alerta CodeQL
+  // js/file-access-to-http) e nenhuma requisicao HTTP e feita ao CDP.
+  const saida = proc.stdio[3];
+  const entrada = proc.stdio[4];
+  if (!saida || !entrada) throw new Error("CDP pipe indisponivel");
   const msgs = [];
-  const ws = new WebSocket(wsUrl);
-  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0;
   const pending = new Map();
-  ws.onmessage = (e) => {
-    const m = JSON.parse(e.data);
-    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+  const falharPendentes = (erro) => {
+    for (const p of pending.values()) p.rej(erro);
+    pending.clear();
+  };
+  proc.on("error", falharPendentes);
+  proc.on("exit", (codigo) =>
+    falharPendentes(new Error(`Chrome encerrou (codigo ${codigo}) antes de responder ao CDP`)));
+  entrada.setEncoding("utf8");
+  let resto = "";
+  entrada.on("data", (trecho) => {
+    resto += trecho;
+    let corte = resto.indexOf("\u0000");
+    while (corte >= 0) {
+      const bruto = resto.slice(0, corte);
+      resto = resto.slice(corte + 1);
+      if (bruto) tratarMensagem(JSON.parse(bruto));
+      corte = resto.indexOf("\u0000");
+    }
+  });
+  function tratarMensagem(m) {
+    if (m.id && pending.has(m.id)) { pending.get(m.id).res(m); pending.delete(m.id); }
     if (m.method === "Runtime.consoleAPICalled") {
       msgs.push(`console.${m.params.type}: ${(m.params.args || []).map((a) => a.value ?? a.description ?? "").join(" ")}`);
     }
@@ -67,7 +77,14 @@ try {
   };
   let sessionId = null;
   const send = (method, params = {}) =>
-    new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) })); });
+    new Promise((res, rej) => {
+      const i = ++id;
+      pending.set(i, { res, rej });
+      const quadro = JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) });
+      saida.write(quadro + "\u0000", (erro) => {
+        if (erro) { pending.delete(i); rej(erro); }
+      });
+    });
   const alvos = await send("Target.getTargets");
   const pagina = (alvos.result?.targetInfos || []).find((t) => t.type === "page");
   if (!pagina) throw new Error("CDP sem alvo de pagina");
@@ -91,7 +108,7 @@ try {
   console.log(`console-check: ${JSON.stringify(state)}`);
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
   for (const m of msgs) console.log(`  ${JSON.stringify(m.slice(0, 300))}`);
-  ws.close();
+  try { saida.end(); } catch { /* transporte CDP encerrando */ }
   if (!state.startsWith(url) || msgs.length > 0) process.exit(1);
 } finally {
   proc.kill();
