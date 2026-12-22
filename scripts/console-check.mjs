@@ -7,6 +7,9 @@
 // Uso: node scripts/console-check.mjs [url]
 // Binário: CHROME_PATH ou google-chrome/chromium do ambiente.
 import { spawn, execSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const url = process.argv[2] || "http://127.0.0.1:4173/";
 const settleMs = 5000;
@@ -23,20 +26,22 @@ function findChrome() {
   throw new Error("nenhum Chrome/Chromium encontrado (defina CHROME_PATH)");
 }
 
-const port = 9333;
+const perfil = mkdtempSync(join(tmpdir(), "console-check-"));
 const proc = spawn(findChrome(), [
   "--headless=new", "--no-sandbox", "--disable-gpu",
-  `--remote-debugging-port=${port}`, "about:blank",
+  "--remote-debugging-port=0", `--user-data-dir=${perfil}`, "about:blank",
 ], { stdio: "ignore" });
 
 try {
+  // Sem requisicao HTTP ao CDP (alerta Semgrep react-insecure-request):
+  // o Chrome grava porta e caminho do WebSocket em DevToolsActivePort
+  // dentro do perfil temporario; a conexao e direta no WebSocket
+  // loopback do navegador lancado por este script.
   let wsUrl = null;
   for (let i = 0; i < 150 && !wsUrl; i += 1) {
     try {
-      // Justificativa do nosemgrep na linha seguinte: endpoint CDP do Chrome headless lançado por este script, só em loopback (127.0.0.1), sem tráfego de rede; TLS não se aplica ao CDP local.
-      const r = await fetch(`http://127.0.0.1:${port}/json/list`); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
-      const j = await r.json();
-      wsUrl = j[0]?.webSocketDebuggerUrl || null;
+      const [porta, caminho] = readFileSync(join(perfil, "DevToolsActivePort"), "utf8").trim().split("\n");
+      if (porta && caminho) wsUrl = `ws://127.0.0.1:${porta.trim()}${caminho.trim()}`;
     } catch { /* aguardando o navegador subir */ }
     if (!wsUrl) await sleep(200);
   }
@@ -60,8 +65,15 @@ try {
       msgs.push(`log.${m.params.entry.level}: ${m.params.entry.text}`);
     }
   };
+  let sessionId = null;
   const send = (method, params = {}) =>
-    new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+    new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) })); });
+  const alvos = await send("Target.getTargets");
+  const pagina = (alvos.result?.targetInfos || []).find((t) => t.type === "page");
+  if (!pagina) throw new Error("CDP sem alvo de pagina");
+  const anexo = await send("Target.attachToTarget", { targetId: pagina.targetId, flatten: true });
+  sessionId = anexo.result?.sessionId || null;
+  if (!sessionId) throw new Error("CDP nao anexou ao alvo da pagina");
 
   await send("Runtime.enable");
   await send("Log.enable");
@@ -83,4 +95,5 @@ try {
   if (!state.startsWith(url) || msgs.length > 0) process.exit(1);
 } finally {
   proc.kill();
+  try { rmSync(perfil, { recursive: true, force: true }); } catch { /* perfil temporario */ }
 }
