@@ -4,7 +4,7 @@
 O HTML é montado a partir de um template neste script + docs/styles.css
 + docs/app.js (arquivos estáticos versionados). Os dados (métricas +
 mensagens anonimizadas) são embutidos como JSON no próprio HTML, gerados
-a partir de data/processed/metricas.json e dataset.json — nunca digitados
+a partir de data/processed/metricas.json e dataset.json, nunca digitados
 à mão, para o dashboard mostrar exatamente os números do notebook.
 
 Uso: python3 scripts/render_dashboard.py
@@ -25,7 +25,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>golpes-texto — Laboratório de Evidências Textuais</title>
+<title>golpes-texto: Laboratório de Evidências Textuais</title>
 <meta name="description" content="Dataset anonimizado de mensagens de golpe brasileiras + análise reproduzível dos padrões linguísticos por tipo de golpe, canal e mês (2026).">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'none'; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="styles.css">
@@ -33,8 +33,8 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <header class="topo">
   <span class="selo">Evidência · Dataset aberto · 2026</span>
-  <h1>golpes-texto — Laboratório de Evidências Textuais</h1>
-  <p>Os padrões linguísticos das mensagens de golpe brasileiras, catalogados em dataset aberto e anonimizado — para que qualquer pessoa possa conferir, reproduzir e usar para se proteger.</p>
+  <h1>golpes-texto: Laboratório de Evidências Textuais</h1>
+  <p>Os padrões linguísticos das mensagens de golpe brasileiras, catalogados em dataset aberto e anonimizado, para que qualquer pessoa possa conferir, reproduzir e usar para se proteger.</p>
   <p class="meta">Dataset: <span id="kpi-periodo">__KPI_PERIODO__</span> · <span id="kpi-total-fonte">120</span> mensagens reconstruídas de padrões denunciados publicamente · Nenhum dado pessoal real</p>
 </header>
 <main>
@@ -50,29 +50,29 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
   <section aria-labelledby="t-nuvem">
-    <h2 id="t-nuvem">Nuvem de termos — o vocabulário do golpe</h2>
+    <h2 id="t-nuvem">Nuvem de termos, o vocabulário do golpe</h2>
     <p>As palavras que mais se repetem nas 120 mensagens (sem stopwords, sem marcadores). Passe o cursor sobre um termo para ver as ocorrências.</p>
     <div class="nuvem" id="nuvem"></div>
   </section>
   <section aria-labelledby="t-tempo">
-    <h2 id="t-tempo">Linha do tempo — quando cada golpe aparece</h2>
-    <p>Dezembro concentra os golpes do 13º e dos Correios — o fim de ano é a safra do golpista. Dezembro está em vermelho.</p>
+    <h2 id="t-tempo">Linha do tempo, quando cada golpe aparece</h2>
+    <p>Dezembro concentra os golpes do 13º e dos Correios, o fim de ano é a safra do golpista. Dezembro está em vermelho.</p>
     <div class="grafico" id="timeline"></div>
   </section>
   <section aria-labelledby="t-sinais">
-    <h2 id="t-sinais">Sinais de golpe — o que se repete em quase toda mensagem</h2>
+    <h2 id="t-sinais">Sinais de golpe, o que se repete em quase toda mensagem</h2>
     <div id="sinais"></div>
   </section>
   <section aria-labelledby="t-tipos">
-    <h2 id="t-tipos">Por tipo de golpe — vocabulário próprio de cada um</h2>
+    <h2 id="t-tipos">Por tipo de golpe, vocabulário próprio de cada um</h2>
     <table>
       <thead><tr><th>Tipo de golpe</th><th>Mensagens</th><th>%</th><th>Termos mais usados</th></tr></thead>
       <tbody id="tabela-tipos"></tbody>
     </table>
   </section>
   <section aria-labelledby="t-exemplos">
-    <h2 id="t-exemplos">Exemplos anonimizados — leia um golpe de verdade</h2>
-    <p>Todas as mensagens são reconstruções de padrões denunciados publicamente. Nomes, telefones, CPFs e domínios foram substituídos por marcadores ou ficcionalizados — o padrão linguístico é o que importa, e é real.</p>
+    <h2 id="t-exemplos">Exemplos anonimizados, leia um golpe de verdade</h2>
+    <p>Todas as mensagens são reconstruções de padrões denunciados publicamente. Nomes, telefones, CPFs e domínios foram substituídos por marcadores ou ficcionalizados, o padrão linguístico é o que importa, e é real.</p>
     <div class="filtros">
       <div><label for="filtro-tipo">Tipo de golpe</label>
         <select id="filtro-tipo"><option value="todos">Todos os tipos</option></select></div>
@@ -86,7 +86,7 @@ TEMPLATE = """<!DOCTYPE html>
     <div id="exemplos"></div>
   </section>
   <section aria-labelledby="t-como">
-    <h2 id="t-como">Como este dashboard foi feito — e como conferir</h2>
+    <h2 id="t-como">Como este dashboard foi feito, e como conferir</h2>
     <p>Os números acima vêm de <code>data/processed/metricas.json</code>, calculado por <code>scripts/analyze.py</code> sobre o dataset validado. O notebook <code>notebooks/analise-golpes-texto.ipynb</code> executa a mesma análise, célula a célula, e chega aos mesmos números. Para reproduzir:</p>
     <pre><code>python3 scripts/build_dataset.py
 python3 scripts/analyze.py
@@ -94,7 +94,7 @@ python3 scripts/render_dashboard.py</code></pre>
     <div class="aviso"><strong>Antes de clicar, desconfie:</strong> banco, Correios, Ministério Público e loja nunca pedem senha, código por SMS ou pagamento por link enviado em mensagem. Recebeu algo parecido com os exemplos acima? Não clique, não responda, bloqueie o remetente e denuncie no canal oficial da instituição.</div>
   </section>
   <footer class="rodape">
-    <p>golpes-texto · Manoel Victor Duarte · Licença MIT · Dataset versão 1.0.0 (2026-12-10) · Fontes dos padrões: ESET (golpe dos Correios, dez/2026), Banco Central (fraudes no Pix, 2026), imprensa e denúncias públicas de 2026 — ver <code>DATA-CARD.md</code> e <code>docs/fontes.md</code>. Compatível com o <code>checa-golpe</code> via <code>data/processed/dataset.json</code>.</p>
+    <p>golpes-texto · Manoel Victor Duarte · Licença MIT · Dataset versão 1.0.0 (2026-12-10) · Fontes dos padrões: ESET (golpe dos Correios, dez/2026), Banco Central (fraudes no Pix, 2026), imprensa e denúncias públicas de 2026, ver <code>DATA-CARD.md</code> e <code>docs/fontes.md</code>. Compatível com o <code>checa-golpe</code> via <code>data/processed/dataset.json</code>.</p>
   </footer>
 </main>
 <script type="application/json" id="dados">__DADOS_JSON__</script>

@@ -20,7 +20,7 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
   } catch (e) {
     var aviso = document.createElement("p");
     aviso.setAttribute("role", "alert");
-    aviso.textContent = "Erro ao carregar o dataset embutido — recarregue a página. Se persistir, o arquivo publicado está corrompido.";
+    aviso.textContent = "Erro ao carregar o dataset embutido, recarregue a página. Se persistir, o arquivo publicado está corrompido.";
     document.querySelector("main").prepend(aviso);
     var carregandoErro = document.querySelector?.("[data-estado=\"carregando\"]");
     if (carregandoErro) carregandoErro.remove();
@@ -102,7 +102,7 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
     var linha = document.createElement("div");
     linha.style.marginBottom = ".45rem";
     var rotulo = document.createElement("div");
-    texto(rotulo, s.sinal + " — " + s.mensagens + " mensagens (" +
+    texto(rotulo, s.sinal + ", " + s.mensagens + " mensagens (" +
       pct(s.percentual) + ")");
     rotulo.style.fontSize = ".9rem";
     var barra = document.createElement("div");
@@ -198,7 +198,7 @@ try { if (window.top !== window.self) { window.top.location = window.self.locati
       texto(forteVazio, "Nenhum exemplo encontrado");
       vazio.appendChild(forteVazio);
       vazio.appendChild(document.createTextNode(
-        " — nenhum golpe do dataset combina com esses filtros. Limpe os filtros para ver todos."));
+        ", nenhum golpe do dataset combina com esses filtros. Limpe os filtros para ver todos."));
       lista.appendChild(vazio);
     }
     texto(contador, visiveis + " de " + mensagens.length + " mensagens");

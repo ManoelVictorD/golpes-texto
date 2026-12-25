@@ -31,14 +31,14 @@
   "timeline"
  ],
  "titulos": [
-  "h1:golpes-texto — Laboratório de Evidências Textuais",
+  "h1:golpes-texto: Laboratório de Evidências Textuais",
   "h2:O retrato em números",
-  "h2:Nuvem de termos — o vocabulário do golpe",
-  "h2:Linha do tempo — quando cada golpe aparece",
-  "h2:Sinais de golpe — o que se repete em quase toda mensagem",
-  "h2:Por tipo de golpe — vocabulário próprio de cada um",
-  "h2:Exemplos anonimizados — leia um golpe de verdade",
-  "h2:Como este dashboard foi feito — e como conferir"
+  "h2:Nuvem de termos: o vocabulário do golpe",
+  "h2:Linha do tempo: quando cada golpe aparece",
+  "h2:Sinais de golpe: o que se repete em quase toda mensagem",
+  "h2:Por tipo de golpe: vocabulário próprio de cada um",
+  "h2:Exemplos anonimizados: leia um golpe de verdade",
+  "h2:Como este dashboard foi feito, e como conferir"
  ],
  "gerado": "2026-12-21",
  "nota": "snapshot estrutural ESP-14; atualizar so com revisao visual registrada"
