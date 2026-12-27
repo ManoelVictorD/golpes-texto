@@ -1,8 +1,8 @@
 """Partição de equivalência sobre o detector de PII (ESP-14, A183).
 
-Modelo (ISTQB 4.2.1): oito particoes sem sobreposição sobre a
+Modelo (ISTQB 4.2.1): oito partições sem sobreposição sobre a
 mensagem de entrada, incluindo as inválidas de tipo e de texto
-limpo. Cobertura declarada: 8 de 8 particoes exercidas.
+limpo. Cobertura declarada: 8 de 8 partições exercidas.
 """
 
 from golpes_texto.anonymize import anonimizar_texto, contem_pii
@@ -35,8 +35,8 @@ def test_particao_multiplos_pii_na_mesma_mensagem():
 
 
 def test_particao_invalida_tipo_nao_texto():
-    assert contem_pii(12345) == ["tipo-inválido"]
-    assert contem_pii(None) == ["tipo-inválido"]
+    assert contem_pii(12345) == ["tipo-invalido"]
+    assert contem_pii(None) == ["tipo-invalido"]
 
 
 def test_particao_anonimizado_sai_limpo():
