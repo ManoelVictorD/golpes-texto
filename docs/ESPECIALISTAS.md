@@ -110,3 +110,16 @@ CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
 enviado ao code scanning. Achado de severidade ERROR reprova o job.
 Regras gratuitas do registro público, sem conta paga. Evidência: job
 `semgrep` no workflow e CI verde no HEAD desta atualização.
+
+## Passada ESP-08 a ESP-14 em 2026-12-27 (baseline A183)
+
+Vereditos amarrados ao HEAD base `2cc67705923ec0dfb7e4c54e4bd3bcd5be9dad61` e aplicados no commit
+desta passada, um dono por repositório, sem exceção escondida.
+
+- ESP-08 desktop: N/A nomeado. Sem Electron ou binário desktop; é dataset anonimizado com análise reproduzível em Python e painel gerado.
+- ESP-09 IoT: N/A nomeado. Sem firmware, sensor ou aparelho; as mensagens de golpe são texto contribuído e anonimizado antes de qualquer publicação.
+- ESP-10 cloud e SRE: N/A nomeado com decisão em `docs/SLO.md`. A análise roda offline sobre o dataset versionado e não é cliente de serviço com cota.
+- ESP-11 ofensiva: N/A nomeado. Sem WebSocket em código ou dependência e sem servidor; o painel é arquivo gerado e a biblioteca não abre porta.
+- ESP-12 defensiva: PASSA. PW.8 decidido antes: partição do detector de PII, porque revisão de regex não prova tipo inválido nem saída anonimizada limpa; CI com pytest, cobertura, ruff e mypy executou, achados triados, nenhum aberto.
+- ESP-13 privacidade: PASSA. Programa do art. 50 no `PRIVACY.md` sobre o fluxo real de contribuição, rejeição fail-closed e anonimização, que é o coração deste produto.
+- ESP-14 QA: PASSA. `tests/test_particao_equivalencia_esp14.py` exerce 8 de 8 partições da mensagem, incluindo tipo não texto e múltiplos PII na mesma frase.
