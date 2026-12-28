@@ -6,4 +6,4 @@ ipykernel==7.4.0
 pip-audit==2.10.1
 pytest-cov==7.1.0
 mypy==2.5.0
-ruff==0.17.7
+ruff==0.17.8
