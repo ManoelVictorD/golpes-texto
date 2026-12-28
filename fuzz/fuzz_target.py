@@ -30,6 +30,8 @@ def TestOneInput(data: bytes) -> None:
     try:
         normalizar(text)
     except TypeError:
+        # Recusa prevista do contrato para entrada nao texto; qualquer
+        # outra excecao sobe e reprova o fuzz.
         pass
     tokens(text)
     try:
@@ -41,6 +43,8 @@ def TestOneInput(data: bytes) -> None:
     try:
         validar_linha(obj)
     except DadoInvalidoError:
+        # Linha fora do esquema e rejeitada de proposito; o fuzz prova
+        # que a rejeicao e limpa, sem excecao vazada.
         pass
 
 

@@ -123,3 +123,26 @@ desta passada, um dono por repositório, sem exceção escondida.
 - ESP-12 defensiva: PASSA. PW.8 decidido antes: partição do detector de PII, porque revisão de regex não prova tipo inválido nem saída anonimizada limpa; CI com pytest, cobertura, ruff e mypy executou, achados triados, nenhum aberto.
 - ESP-13 privacidade: PASSA. Programa do art. 50 no `PRIVACY.md` sobre o fluxo real de contribuição, rejeição fail-closed e anonimização, que é o coração deste produto.
 - ESP-14 QA: PASSA. `tests/test_particao_equivalencia_esp14.py` exerce 8 de 8 partições da mensagem, incluindo tipo não texto e múltiplos PII na mesma frase.
+
+## ESP-15 a ESP-21, 2026-12-28
+
+- ESP-15 imagem responsiva: N/A nomeado. O laboratorio nao exibe
+  imagem raster de conteudo; frequencia, padrao e evolucao sao
+  grafico e tabela gerados do dataset.
+- ESP-16 titulo de pagina: PASSA. Titulo descritivo unico em
+  docs/index.html nomeando o laboratorio de evidencias textuais.
+- ESP-17 excecao capturada: PASSA aplicado. Varredura executada: os
+  dois except com pass do fuzz ganharam a justificativa da recusa
+  prevista e a navegacao da verificacao visual passou a registrar
+  aviso nomeado em vez de devolver nulo em silencio.
+- ESP-18 variavel de ambiente: PASSA. .env.example novo com QA, CI,
+  raiz ESP-14 e capturas, sem valor real.
+- ESP-19 revisao de dependencia: PASSA conferido no ci.yml, pull
+  request, SHA completo e fail-on-severity high.
+- ESP-20 alerta acionavel: PASSA. Criterio no docs/SLO.md para dado
+  pessoal nao removido e painel divergente do dataset.
+- ESP-21 esquema de dados de modelo: N/A nomeado com prova
+  executavel. Nao ha treino nem servico de modelo; a suite
+  tests/test_esp21_superficie_ia.py reprova se biblioteca de ML ou
+  LLM entrar no runtime, e o esquema das linhas do dataset segue
+  validado por validar_linha antes de qualquer exportacao.
