@@ -65,10 +65,12 @@ TEMPLATE = """<!DOCTYPE html>
   </section>
   <section aria-labelledby="t-tipos">
     <h2 id="t-tipos">Por tipo de golpe, vocabulário próprio de cada um</h2>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela por tipo de golpe, rolável horizontalmente">
     <table>
       <thead><tr><th>Tipo de golpe</th><th>Mensagens</th><th>%</th><th>Termos mais usados</th></tr></thead>
       <tbody id="tabela-tipos"></tbody>
     </table>
+    </div>
   </section>
   <section aria-labelledby="t-exemplos">
     <h2 id="t-exemplos">Exemplos anonimizados, leia um golpe de verdade</h2>

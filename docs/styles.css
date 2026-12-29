@@ -14,6 +14,7 @@
   --oliva-claro: #e6e9d8;
   --linha: #d8cdb8;
   --cartao: #fffdf7;
+  --largura-tabela-tipos: 373px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -104,6 +105,12 @@ h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
 .barra-rotulo { font-size: 11px; fill: var(--tinta-suave); }
 .barra-valor { font-size: 11px; font-weight: 700; fill: var(--tinta); }
 table { border-collapse: collapse; width: 100%; background: var(--cartao); }
+/* AUD-02 2026-12-29: em 320/390px a tabela estourava e o overflow-x:clip
+   cortava a ultima coluna em silencio; agora rola dentro do conteiner
+   focavel, sem corte. */
+.tabela-rolavel { overflow-x: auto; }
+.tabela-rolavel:focus-visible { outline: 3px solid var(--ardosia); outline-offset: 2px; }
+.tabela-rolavel table { min-width: var(--largura-tabela-tipos); }
 th, td { border: 1px solid var(--linha); padding: .45rem .6rem; text-align: left; font-size: .92rem; }
 th { background: var(--papel-2); }
 .barra-mini { height: .55rem; background: var(--ardosia); border-radius: 2px; }

@@ -104,3 +104,14 @@ Nenhuma refutação prosperou nesta passada.
 | Auditor | Veredito | Evidência |
 |---|---|---|
 | AUD-09 Cético independente | PASSA | segunda verificação cética com refutação tentada e registrada em 2026-12-21 sobre o HEAD f395cfa7a693: 96 testes verdes conferidos, veredito contraditório e segredo embutido procurados e não encontrados, evidência nesta seção |
+
+## 2026-12-29, auditoria especializada 05:30 (corte de tabela em largura pequena)
+
+- Reprovacao do cetico corrigida na mesma passada: AUD-02 em 320/390px,
+  a tabela por tipo de golpe terminava em x=392 e o overflow-x:clip
+  cortava a coluna Termos mais usados em silencio, sem rolagem. Tabela
+  envolvida em conteiner rolavel focavel com rotulo (docs/index.html e
+  template scripts/render_dashboard.py), largura minima por token em
+  docs/styles.css. Re-verificacao ao vivo registrada na evidencia da
+  auditoria do dia (hidden_files/auditoria-especializada-2026-12-29-0530/
+  do goal GitHub).
